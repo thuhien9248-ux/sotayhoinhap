@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Sổ Tay Định Hướng Hội Nhập — Công Ty TNHH May An Lợi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals foundation) */
+      --background: #ffffff;
+      --surface-page: #f3f9fb;
+      --surface-container-low: #edf7fa;
+      --surface-container: #dff1f6;
+      --surface-container-high: #cce8f0;
+
+      /* Text */
+      --on-surface: #13252d;
+      --on-surface-variant: #445963;
+
+      /* Rules */
+      --outline: #6c8894;
+      --outline-variant: #cfe1e7;
+
+      /* Brand & Accents (#0096be requested primary brand color) */
+      --primary: #0096be;
+      --primary-dark: #006f8e;
+      --primary-deep: #004e64;
+      --on-primary: #ffffff;
+      --primary-container: #e0f4fa;
+      --on-primary-container: #004f66;
+
+      --secondary: #155c37;
+      --tertiary: #1f7a49;
+      --error: #c5221f;
+      --error-bg: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #1f7a49;
+      --positive-bg: #e8f6ee;
+      --warning: #b35c00;
+      --warning-bg: #fff4e5;
+      --focus: #0096be;
+
+      /* Data & Diagram tokens */
+      --data-1: #0096be;
+      --data-2: #1f7a49;
+      --data-3: #b35c00;
+      --data-4: #4b55a8;
+      --data-context: #b5cad2;
+      --shadow-tint: rgba(0, 78, 100, 0.08);
+      --shadow-strong: rgba(0, 78, 100, 0.14);
+
+      /* Fonts */
+      --font-headline: 'Be Vietnam Pro', sans-serif;
+      --font-body: 'Be Vietnam Pro', sans-serif;
+      --font-label: 'Be Vietnam Pro', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.35rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 1vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: 1rem;
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 0.75rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px var(--shadow-tint), 0 10px 24px var(--shadow-tint);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--surface-page);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* App Shell optimized for iOS & Android mobile */
+    .app-shell {
+      max-width: 600px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--background);
+      border-top: var(--top-bar);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Static Top Header */
+    .ebook-header {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--background);
+    }
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      color: var(--primary-dark);
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Progress Bar inside Header for Lesson & Quiz */
+    .progress-wrap {
+      margin-top: var(--space-sm);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+
+    /* Main Content Stage */
+    .ebook-main {
+      flex: 1;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: panelFadeIn var(--dur-short) var(--ease-out);
+    }
+    .view-panel.active {
+      display: flex;
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h2.page-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .chapter-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      align-self: flex-start;
+    }
+    .lede {
+      font-size: 1.025rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 60ch;
+    }
+    .mono-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      background: var(--surface-container-low);
+      color: var(--primary-deep);
+      padding: 0.1em 0.45em;
+      border-radius: 0.375rem;
+      border: 1px solid var(--outline-variant);
+      font-size: 0.95em;
+      white-space: nowrap;
+    }
+
+    /* Cover Hero */
+    .cover-hero {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .cover-illustration {
+      width: 100%;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+    }
+    .cover-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .cover-stat {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .cover-stat-num {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+    .cover-stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Wifi Box */
+    .wifi-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .wifi-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .wifi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .wifi-value {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+
+    /* Vitals Status Cards */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .status-card[data-status="ok"] {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+      border-color: var(--outline-variant);
+      border-left-width: var(--status-bar-width);
+    }
+    .status-card[data-status="alert"] {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+      border-color: var(--outline-variant);
+      border-left-width: var(--status-bar-width);
+    }
+    .status-card[data-status="warn"] {
+      border-left-color: var(--warning);
+      background: var(--warning-bg);
+      border-color: var(--outline-variant);
+      border-left-width: var(--status-bar-width);
+    }
+    .status-card[data-status="info"] {
+      border-left-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    /* Infographic Grids */
+    .info-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .info-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .visual-tile {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .visual-tile.ok {
+      border-top: 4px solid var(--positive);
+      background: var(--positive-bg);
+    }
+    .visual-tile.no {
+      border-top: 4px solid var(--error);
+      background: var(--error-bg);
+    }
+    .visual-tile.brand {
+      border-top: 4px solid var(--primary);
+      background: var(--surface-container-low);
+    }
+    .visual-tile.warn {
+      border-top: 4px solid var(--warning);
+      background: var(--warning-bg);
+    }
+
+    .tile-icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      margin-bottom: var(--space-xs);
+      flex-shrink: 0;
+    }
+    .tile-icon-badge.ok { background: var(--positive); color: var(--on-primary); }
+    .tile-icon-badge.no { background: var(--error); color: var(--on-error); }
+    .tile-icon-badge.warn { background: var(--warning); color: var(--on-primary); }
+
+    /* Timeline List */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: stretch;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .timeline-time {
+      background: var(--primary-dark);
+      color: var(--on-primary);
+      border-right: 3px solid var(--primary);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-sm);
+    }
+    .timeline-body {
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .timeline-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .timeline-desc {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Key Figure Hero */
+    .figure-banner {
+      background: var(--primary-dark);
+      color: var(--on-primary);
+      border-left: 6px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.95;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-sub {
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Step Flow List */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-dark);
+      color: var(--on-primary);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-num.danger { background: var(--error); }
+    .step-num.ok { background: var(--positive); }
+
+    /* Visual Diagram Frame */
+    .svg-frame {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Clean Bullet List */
+    .visual-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .visual-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .visual-list li svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Reassurance Chip */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--positive-bg);
+      color: var(--secondary);
+    }
+    .chip.info {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip.alert {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Interactive Tabs inside a lesson (optional exploration) */
+    .mini-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .mini-tab-btn {
+      min-height: 44px;
+      border: 0;
+      border-radius: calc(var(--rounded) - 4px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .mini-tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 1rem;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--primary-dark);
+      color: var(--on-primary);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-deep);
+    }
+    .btn-primary:disabled {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px dashed var(--outline-variant);
+      font-size: 0.875rem;
+      min-height: 44px;
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-low);
+      color: var(--primary-dark);
+    }
+
+    /* Lesson Navigation Dock */
+    .lesson-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .countdown-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .countdown-banner.ready {
+      background: var(--positive-bg);
+      color: var(--secondary);
+    }
+    .countdown-bar-track {
+      height: 4px;
+      width: 84px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .countdown-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 250ms linear;
+    }
+    .nav-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz Styling */
+    .quiz-option {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .quiz-option.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--secondary);
+    }
+    .quiz-option.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quiz-option.selected-correct .quiz-option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .quiz-option.selected-wrong .quiz-option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Forms (16px+ prevents iOS zoom) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .pin-input {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      letter-spacing: 0.5em;
+      text-align: center;
+      -webkit-text-security: disc;
+    }
+    .form-error {
+      background: var(--error-bg);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: none;
+    }
+    .form-error.visible {
+      display: block;
+    }
+    .form-success {
+      background: var(--positive-bg);
+      color: var(--secondary);
+      border-left: 4px solid var(--positive);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: none;
+    }
+    .form-success.visible {
+      display: block;
+    }
+
+    /* Completion Auto-Return Ring */
+    .return-box {
+      background: var(--primary-container);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .countdown-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-dark);
+      border: 3px solid var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Admin Table */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .hr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .hr-table th {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1.5px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    .hr-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .hr-table tr:last-child td { border-bottom: 0; }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .app-shell {
+        box-shadow: none;
+      }
+      .ebook-header {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .ebook-main {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .lesson-footer {
+        padding: var(--space-sm) var(--space-md);
+        padding-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
+      }
+      .info-grid-2, .info-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .timeline-row {
+        grid-template-columns: 84px minmax(0, 1fr);
+      }
+      .figure-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Static Header -->
+  <header class="ebook-header">
+    <div class="header-top-row">
+      <div class="brand-badge">
+        <span class="brand-mark" aria-hidden="true">
+          <i data-lucide="book-open-check" width="18" height="18"></i>
+        </span>
+        <span>MAY AN LỢI • TDV</span>
+      </div>
+      <span class="header-chip" id="header-status-chip">Định hướng 2026</span>
+    </div>
+
+    <div class="progress-wrap" id="header-progress-wrap" style="display: none;">
+      <div class="progress-meta">
+        <span id="progress-label">Chương 1 • Trang 1 / 10</span>
+        <span id="progress-percent">10%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="ebook-main">
+
+    <!-- ==================== VIEW: COVER ==================== -->
+    <section id="view-cover" class="view-panel active" aria-labelledby="cover-heading">
+      <div class="cover-hero">
+        <span class="chapter-kicker">
+          <i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i>
+          Dành riêng cho Nhân viên Điếc • 2026
+        </span>
+        <h1 class="hero-title" id="cover-heading">Chào mừng bạn đến với May An Lợi</h1>
+        <p class="lede">Sổ tay điện tử trực quan giúp bạn nắm rõ lịch trình ngày đầu, lương thưởng, an toàn nhà máy, chất lượng QA và kênh hỗ trợ Công đoàn.</p>
+
+        <!-- Custom Visual SVG Welcome Infographic -->
+        <div class="cover-illustration">
+          <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="0" width="440" height="170" rx="12" fill="var(--surface-container-low)"/>
+            <!-- Factory building -->
+            <rect x="28" y="64" width="136" height="82" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+            <polygon points="28,64 62,40 62,64 96,40 96,64 130,40 164,64" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="44" y="82" width="22" height="20" rx="3" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <rect x="76" y="82" width="22" height="20" rx="3" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <rect x="108" y="82" width="22" height="20" rx="3" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <rect x="78" y="114" width="34" height="32" rx="3" fill="var(--primary)"/>
+            <text x="95" y="158" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="var(--primary-deep)">NHÀ MÁY TDV</text>
+
+            <!-- Arrow connecting to people & shield -->
+            <path d="M180 104 L212 104" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="210,97 222,104 210,111" fill="var(--primary)"/>
+
+            <!-- Visual Communication / Hand & Eye Icons Badge -->
+            <circle cx="272" cy="82" r="36" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+            <path d="M250 82 Q272 62 294 82 Q272 102 250 82 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+            <circle cx="272" cy="82" r="8" fill="var(--primary)"/>
+            <text x="272" y="136" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">TRỰC QUAN</text>
+
+            <!-- Shield / Quality & Care -->
+            <circle cx="372" cy="82" r="36" fill="var(--background)" stroke="var(--positive)" stroke-width="2.5"/>
+            <path d="M372 58 L392 66 V83 C392 96 382 104 372 108 C362 104 352 96 352 83 V66 Z" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="2.5"/>
+            <path d="M364 82 L370 88 L382 74" fill="none" stroke="var(--positive)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="372" y="136" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">AN TÂM GẮN BÓ</text>
+          </svg>
+        </div>
+
+        <div class="cover-stats-grid">
+          <div class="cover-stat">
+            <div class="cover-stat-num">5</div>
+            <div class="cover-stat-label">Chương học</div>
+          </div>
+          <div class="cover-stat">
+            <div class="cover-stat-num">10</div>
+            <div class="cover-stat-label">Trang trực quan</div>
+          </div>
+          <div class="cover-stat">
+            <div class="cover-stat-num">6</div>
+            <div class="cover-stat-label">Câu trắc nghiệm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wifi Quick Access -->
+      <div class="wifi-banner">
+        <div class="wifi-item">
+          <i data-lucide="wifi" width="22" height="22" style="color: var(--primary-dark);" aria-hidden="true"></i>
+          <div>
+            <div class="wifi-label">Mạng Wifi Nội Bộ</div>
+            <div class="wifi-value">TES - MOBILE</div>
+          </div>
+        </div>
+        <div class="wifi-item">
+          <i data-lucide="key-round" width="20" height="20" style="color: var(--primary-dark);" aria-hidden="true"></i>
+          <div>
+            <div class="wifi-label">Mật khẩu Wifi</div>
+            <div class="wifi-value">28118077</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-card" data-status="info">
+        <div style="display:flex; align-items:center; gap:var(--space-sm); font-weight:700; color:var(--primary-dark);">
+          <i data-lucide="clock" width="18" height="18" aria-hidden="true"></i>
+          <span>Hướng dẫn đọc Ebook</span>
+        </div>
+        <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+          Mỗi trang bài học có <strong>4 giây</strong> để bạn xem kỹ hình ảnh trước khi nút <strong>Tiếp theo</strong> sáng lên. Sau phần kiểm tra kiến thức, bạn hãy điền Họ tên và Mã số nhân viên để lưu kết quả.
+        </p>
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="startEbook()" style="width: 100%; font-size: 1.0625rem;">
+        <span>Bắt đầu học ngay</span>
+        <i data-lucide="arrow-right" width="20" height="20" aria-hidden="true"></i>
+      </button>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); padding-top:var(--space-sm); border-top:1px solid var(--outline-variant);">
+        <span style="font-size:0.8125rem; color:var(--on-surface-variant);">KCN Amata, Đồng Nai • Thành lập 2005</span>
+        <button type="button" class="btn btn-ghost" onclick="openAdminGate()">
+          <i data-lucide="shield-check" width="16" height="16" aria-hidden="true"></i>
+          <span>Dành cho Admin / HR</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: LESSON PAGES (1..10) ==================== -->
+    <section id="view-lesson" class="view-panel" aria-live="polite">
+      <div id="lesson-content-host" style="display:flex; flex-direction:column; gap:var(--space-md);"></div>
+    </section>
+
+    <!-- ==================== VIEW: QUIZ ==================== -->
+    <section id="view-quiz" class="view-panel" aria-labelledby="quiz-heading">
+      <span class="chapter-kicker">
+        <i data-lucide="clipboard-check" width="15" height="15" aria-hidden="true"></i>
+        Kiểm tra kiến thức cuối khóa
+      </span>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+        <h2 class="page-title" id="quiz-heading">Câu hỏi <span id="quiz-q-num">1</span> / <span id="quiz-q-total">6</span></h2>
+        <span class="chip info" id="quiz-topic-chip">Chương 1</span>
+      </div>
+
+      <div class="status-card" data-status="info">
+        <p id="quiz-question-text" style="margin:0; font-weight:700; font-size:1.0625rem; color:var(--on-surface);"></p>
+      </div>
+
+      <div id="quiz-options-list" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+
+      <div id="quiz-feedback-box" class="status-card" style="display:none;">
+        <div id="quiz-feedback-title" style="font-weight:800; font-size:0.95rem;"></div>
+        <div id="quiz-feedback-desc" style="font-size:0.9rem;"></div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled style="width:100%;">
+        <span id="quiz-next-label">Chọn 1 đáp án ở trên</span>
+        <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+      </button>
+    </section>
+
+    <!-- ==================== VIEW: CONFIRMATION FORM ==================== -->
+    <section id="view-confirm" class="view-panel" aria-labelledby="confirm-heading">
+      <span class="chapter-kicker">
+        <i data-lucide="user-check" width="15" height="15" aria-hidden="true"></i>
+        Xác nhận hoàn thành bài học
+      </span>
+      <h2 class="page-title" id="confirm-heading">Nhập thông tin của bạn</h2>
+      <p class="lede">Bạn đã trả lời xong bài kiểm tra. Vui lòng nhập chính xác Họ tên và Mã số nhân viên để Phòng Nhân sự (HR) ghi nhận kết quả.</p>
+
+      <div class="status-card" data-status="ok">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <span style="font-weight:700; color:var(--secondary);">Kết quả trắc nghiệm tạm tính</span>
+          <span class="chip" id="confirm-score-preview">0 / 6 đúng</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="input-fullname">Họ và tên</label>
+        <input type="text" id="input-fullname" class="text-input" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="off">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="input-empcode">Mã số nhân viên</label>
+        <span class="field-hint">Cấu trúc mã nhân viên chính xác: <span class="mono-code">TDV0012345</span></span>
+        <input type="text" id="input-empcode" class="text-input" placeholder="Ví dụ: TDV0012345" autocomplete="off" autocapitalize="characters">
+      </div>
+
+      <div id="confirm-error-msg" class="form-error" role="alert"></div>
+
+      <button type="button" class="btn btn-primary" onclick="submitLearnerConfirmation()" style="width:100%;">
+        <i data-lucide="check-circle-2" width="20" height="20" aria-hidden="true"></i>
+        <span>Xác nhận &amp; Xem điểm</span>
+      </button>
+    </section>
+
+    <!-- ==================== VIEW: COMPLETION & 3s AUTO-RESET ==================== -->
+    <section id="view-done" class="view-panel" aria-labelledby="done-heading">
+      <div class="svg-frame" style="background: var(--positive-bg); border-color: var(--positive);">
+        <svg viewBox="0 0 120 100" style="max-width:110px;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="60" cy="50" r="40" fill="var(--background)" stroke="var(--positive)" stroke-width="4"/>
+          <path d="M41 50 L54 63 L80 37" fill="none" stroke="var(--positive)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 class="page-title" id="done-heading" style="text-align:center; color:var(--secondary);">Chúc mừng! Đã hoàn thành</h2>
+        <p style="margin:0; text-align:center; font-size:0.95rem; color:var(--on-surface);">
+          Cảm ơn bạn đã chọn <strong>May An Lợi</strong> để làm việc.
+        </p>
+      </div>
+
+      <div class="status-card" data-status="info">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-sm);">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--on-surface-variant);">HỌ VÀ TÊN</div>
+            <div id="done-name" style="font-weight:800; font-size:1rem;">—</div>
+          </div>
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--on-surface-variant);">MÃ NHÂN VIÊN</div>
+            <div id="done-empcode" class="mono-code" style="display:inline-block; margin-top:2px;">—</div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--outline-variant); padding-top:var(--space-sm); margin-top:var(--space-xs); display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-weight:700; color:var(--on-surface-variant);">ĐIỂM KIỂM TRA</span>
+          <span id="done-score" style="font-family:var(--font-headline); font-size:1.5rem; font-weight:800; color:var(--primary-dark);">6 / 6</span>
+        </div>
+      </div>
+
+      <div class="return-box">
+        <div class="countdown-circle" id="done-countdown-num">3</div>
+        <div style="font-weight:700; color:var(--primary-deep);">
+          Tự động quay về trang bìa sau <span id="done-countdown-text">3</span> giây cho người học tiếp theo…
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="returnToCoverNow()" style="margin-top:var(--space-xs);">
+          <span>Về trang bìa ngay</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ADMIN / HR PORTAL ==================== -->
+    <section id="view-admin" class="view-panel" aria-labelledby="admin-heading">
+      <!-- PIN Gate -->
+      <div id="admin-pin-gate" style="display:flex; flex-direction:column; gap:var(--space-md);">
+        <span class="chapter-kicker">
+          <i data-lucide="lock" width="15" height="15" aria-hidden="true"></i>
+          Khu vực bảo mật
+        </span>
+        <h2 class="page-title" id="admin-heading">Dành cho Admin / HR</h2>
+        <p class="lede">Vui lòng nhập mã PIN gồm 4 chữ số để xem danh sách học viên hoàn thành và tải về file Excel / CSV.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="admin-pin-input">Mã PIN quản trị</label>
+          <input type="password" id="admin-pin-input" class="text-input pin-input" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" oninput="handlePinInput(this)" onkeydown="if(event.key==='Enter'){verifyAdminPin();}">
+          <span class="field-hint">Mật khẩu được ẩn để bảo mật thông tin.</span>
+        </div>
+
+        <div id="admin-pin-error" class="form-error" role="alert"></div>
+
+        <div class="nav-btn-row">
+          <button type="button" class="btn btn-secondary" onclick="exitAdminToCover()">
+            <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+            <span>Quay lại</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="verifyAdminPin()">
+            <i data-lucide="unlock" width="18" height="18" aria-hidden="true"></i>
+            <span>Xác nhận PIN</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Authenticated HR Dashboard -->
+      <div id="admin-dashboard" style="display:none; flex-direction:column; gap:var(--space-md);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); flex-wrap:wrap;">
+          <div>
+            <span class="chip info">Quản trị HR • Đã xác thực</span>
+            <h2 class="page-title" style="margin-top:var(--space-xs);">Danh sách học viên hoàn thành</h2>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="exitAdminToCover()">
+            <i data-lucide="log-out" width="16" height="16" aria-hidden="true"></i>
+            <span>Thoát</span>
+          </button>
+        </div>
+
+        <div class="info-grid-2">
+          <div class="visual-tile brand">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--on-surface-variant);">TỔNG HOÀN THÀNH</span>
+            <span id="hr-total-count" style="font-family:var(--font-headline); font-size:1.75rem; font-weight:800; color:var(--primary-dark);">0</span>
+          </div>
+          <div class="visual-tile ok">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--on-surface-variant);">ĐIỂM TRUNG BÌNH</span>
+            <span id="hr-avg-score" style="font-family:var(--font-headline); font-size:1.75rem; font-weight:800; color:var(--secondary);">—</span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="exportHrCsv()" style="flex:1; min-width:200px;">
+            <i data-lucide="file-spreadsheet" width="18" height="18" aria-hidden="true"></i>
+            <span>Tải về Excel / CSV</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="hr-clear-btn" onclick="clearHrRecords(this)">
+            <i data-lucide="trash-2" width="18" height="18" aria-hidden="true"></i>
+            <span>Xóa danh sách</span>
+          </button>
+        </div>
+
+        <div id="hr-feedback-msg" class="form-success" role="status"></div>
+        <div id="hr-error-msg" class="form-error" role="alert"></div>
+
+        <div id="hr-table-container"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lesson Footer (Only visible during lesson pages) -->
+  <footer class="lesson-footer" id="lesson-footer" style="display:none;">
+    <div class="countdown-banner" id="lesson-countdown-banner">
+      <span id="lesson-countdown-text">Vui lòng đọc kỹ nội dung (4s)</span>
+      <div class="countdown-bar-track">
+        <div class="countdown-bar-fill" id="lesson-countdown-bar" style="width:0%;"></div>
+      </div>
+    </div>
+    <div class="nav-btn-row">
+      <button type="button" class="btn btn-secondary" id="btn-prev-lesson" onclick="prevLessonPage()">
+        <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+        <span>Quay lại</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="btn-next-lesson" onclick="nextLessonPage()" disabled>
+        <span id="btn-next-label">Tiếp theo (4s)</span>
+        <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+
+<script>
+  // ==================== LESSON DATA (10 PAGES ACROSS 5 CHAPTERS) ====================
+  const LESSON_PAGES = [
+    {
+      chapter: 1,
+      chapterName: `Chương 1: Ngày Đầu & App Gaia`,
+      title: `Lịch trình ngày đầu nhận việc & Wifi`,
+      html: `
+        <div class="wifi-banner">
+          <div class="wifi-item">
+            <i data-lucide="wifi" width="22" height="22" style="color:var(--primary-dark);" aria-hidden="true"></i>
+            <div>
+              <div class="wifi-label">WIFI NHÀ MÁY</div>
+              <div class="wifi-value">TES - MOBILE</div>
+            </div>
+          </div>
+          <div class="wifi-item">
+            <i data-lucide="key-round" width="20" height="20" style="color:var(--primary-dark);" aria-hidden="true"></i>
+            <div>
+              <div class="wifi-label">MẬT KHẨU</div>
+              <div class="wifi-value">28118077</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-card" data-status="warn">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); font-weight:700; color:var(--warning);">
+            <i data-lucide="folder-lock" width="18" height="18" aria-hidden="true"></i>
+            <span>Lưu ý hồ sơ cá nhân</span>
+          </div>
+          <p style="margin:0; font-size:0.9375rem;">
+            Hồ sơ của bạn công ty phải lưu lại và <strong>không hoàn trả</strong> vì bất cứ lý do nào.
+          </p>
+        </div>
+
+        <div class="timeline-list">
+          <div class="timeline-row">
+            <div class="timeline-time">08:00–09:00</div>
+            <div class="timeline-body">
+              <div class="timeline-title">Thủ tục hồ sơ</div>
+              <div class="timeline-desc">Bộ phận Nhân sự hướng dẫn nộp &amp; kiểm tra hồ sơ.</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-time">09:00–11:00</div>
+            <div class="timeline-body">
+              <div class="timeline-title">Đào tạo An ninh &amp; Chất lượng QA</div>
+              <div class="timeline-desc">09h–10h: An ninh nhà máy • 10h–11h: Quản lý chất lượng.</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-time">11:00–12:30</div>
+            <div class="timeline-body">
+              <div class="timeline-title">Công đoàn, Tải App &amp; Cơm trưa</div>
+              <div class="timeline-desc">11h30 tải App Đại học, Gaia, Wecom • 12h00 ăn trưa tại căn tin.</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-time">12:30–15:30</div>
+            <div class="timeline-body">
+              <div class="timeline-title">Ký Hợp đồng, Thẻ đeo &amp; Học App</div>
+              <div class="timeline-desc">Chụp hình, nhận thẻ, học App Đại học, thực hành App Gaia.</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-time">15:30–16:20</div>
+            <div class="timeline-body">
+              <div class="timeline-title">Nhận việc &amp; Quét thẻ ra về</div>
+              <div class="timeline-desc">15h30 về bộ phận nhận việc • 16h20 tập trung quét thẻ chấm công ra về.</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      chapter: 1,
+      chapterName: `Chương 1: Ngày Đầu & App Gaia`,
+      title: `Cài đặt & Sử dụng App Gaia (Workforce Cloud)`,
+      html: `
+        <div class="svg-frame">
+          <svg viewBox="0 0 420 145" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="0" width="420" height="145" rx="10" fill="var(--surface-container-low)"/>
+            <!-- Phone 1: App Name -->
+            <rect x="16" y="16" width="118" height="114" rx="10" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <rect x="34" y="28" width="82" height="22" rx="6" fill="var(--primary)"/>
+            <text x="75" y="43" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary)">Workforce Cloud</text>
+            <text x="75" y="72" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">iOS &amp; Android</text>
+            <text x="75" y="92" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9" fill="var(--on-surface-variant)">Tìm &amp; cài đặt app</text>
+            <text x="75" y="114" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="800" fill="var(--primary-dark)">BƯỚC 1</text>
+
+            <path d="M140 72 L152 72" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="150,67 158,72 150,77" fill="var(--primary)"/>
+
+            <!-- Phone 2: Company Code & ID -->
+            <rect x="162" y="16" width="126" height="114" rx="10" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="225" y="36" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">Mã Công Ty</text>
+            <rect x="195" y="42" width="60" height="22" rx="5" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="225" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--primary-deep)">ET</text>
+            <text x="225" y="80" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="700" fill="var(--on-surface)">Mã NV: TDV0012345</text>
+            <text x="225" y="95" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9" fill="var(--on-surface-variant)">Pass: 6 số cuối CCCD</text>
+            <text x="225" y="116" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="800" fill="var(--primary-dark)">BƯỚC 2</text>
+
+            <path d="M294 72 L306 72" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="304,67 312,72 304,77" fill="var(--primary)"/>
+
+            <!-- Phone 3: Security & Language -->
+            <rect x="316" y="16" width="88" height="114" rx="10" fill="var(--background)" stroke="var(--positive)" stroke-width="2"/>
+            <circle cx="360" cy="46" r="14" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="2"/>
+            <path d="M353 46 L358 51 L368 41" fill="none" stroke="var(--positive)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="360" y="76" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="700" fill="var(--on-surface)">Đổi Tiếng Việt</text>
+            <text x="360" y="92" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9" fill="var(--on-surface-variant)">Đổi mật khẩu mới</text>
+            <text x="360" y="116" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="800" fill="var(--secondary)">BƯỚC 3</text>
+          </svg>
+        </div>
+
+        <div class="step-list">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <div style="font-weight:700;">Đăng nhập chuẩn</div>
+              <div style="font-size:0.9rem; color:var(--on-surface-variant);">
+                Nhập mã công ty <span class="mono-code">ET</span> → Nhập mã nhân viên (ví dụ <span class="mono-code">TDV0012345</span>) → Mật khẩu là <strong>6 số cuối CCCD</strong>. Sau đó đổi mật khẩu mới (8–10 ký tự có hoa, thường, số, ký tự đặc biệt).
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <div style="font-weight:700;">Đổi sang Tiếng Việt</div>
+              <div style="font-size:0.9rem; color:var(--on-surface-variant);">
+                Vào <strong>Thông tin của tôi (My profile)</strong> → <strong>Thiết lập (Setting)</strong> → Chọn <strong>Tiếng Việt</strong> → <strong>Xác nhận (Done)</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid-2">
+          <div class="visual-tile brand">
+            <span class="tile-icon-badge"><i data-lucide="bluetooth" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:700;">Chấm công Bluetooth</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">Bật Wifi + Bluetooth + GPS → Chọn <strong>Dập thẻ di động</strong> → Ấn nút dập thẻ.</div>
+          </div>
+          <div class="visual-tile brand">
+            <span class="tile-icon-badge"><i data-lucide="calendar-check" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:700;">Xem ca &amp; Xin phép</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">Xem <strong>Chia ca của tôi</strong>, gửi <strong>Đơn xin nghỉ phép</strong>, <strong>Xin tăng ca</strong> (&lt;4h/ngày), xác nhận công.</div>
+          </div>
+          <div class="visual-tile ok">
+            <span class="tile-icon-badge ok"><i data-lucide="wallet" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:700;">Xem phiếu lương</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">Vào <strong>Lương của tôi</strong> → Vẽ mật khẩu cử chỉ 2 lần để bảo mật thông tin lương.</div>
+          </div>
+          <div class="visual-tile ok">
+            <span class="tile-icon-badge ok"><i data-lucide="alert-circle" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:700;">Xử lý bất thường</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">Vào <strong>Bất thường của tôi</strong> để khiếu nại nếu chấm thiếu công.</div>
+          </div>
+        </div>
+      `
+    },
+    {
+      chapter: 2,
+      chapterName: `Chương 2: Lương, Phụ Cấp & Thưởng`,
+      title: `Ca làm việc, Lương cơ bản & Phụ cấp`,
+      html: `
+        <div class="figure-banner">
+          <div>
+            <div class="figure-label">Lương cơ bản chính thức</div>
+            <div class="figure-value">6.100.000 VNĐ</div>
+            <div class="figure-sub">Thời gian thử việc hưởng <strong>100% lương cơ bản</strong> (CN thử việc 1 tháng, NV thử việc 2 tháng).</div>
+          </div>
+          <i data-lucide="banknote" width="44" height="44" style="opacity:0.95; flex-shrink:0;" aria-hidden="true"></i>
+        </div>
+
+        <h3 class="card-title">3 Ca làm việc (8 giờ/ngày • 48 giờ/tuần)</h3>
+        <div class="info-grid-3">
+          <div class="visual-tile brand">
+            <span class="chip info">Ca 1 • Sáng</span>
+            <div style="font-family:var(--font-mono); font-weight:700; font-size:1rem; margin-top:4px;">06:00 – 14:00</div>
+          </div>
+          <div class="visual-tile brand">
+            <span class="chip info">Ca 2 • Chiều</span>
+            <div style="font-family:var(--font-mono); font-weight:700; font-size:1rem; margin-top:4px;">14:00 – 22:00</div>
+          </div>
+          <div class="visual-tile brand">
+            <span class="chip info">Hành chánh</span>
+            <div style="font-family:var(--font-mono); font-weight:700; font-size:1rem; margin-top:4px;">08:00 – 16:30</div>
+          </div>
+        </div>
+
+        <h3 class="card-title">Các khoản phụ cấp hàng tháng (Sau thử việc: 550.000đ)</h3>
+        <div class="info-grid-2">
+          <div class="visual-tile ok">
+            <div style="font-weight:800; color:var(--secondary); font-size:1.1rem;">200.000đ / tháng</div>
+            <div style="font-weight:700;">Phụ cấp Chuyên cần</div>
+            <div style="font-size:0.84rem; color:var(--on-surface-variant);">Đủ công hoặc nghỉ có lương; trễ <strong>≤ 3 lần/tháng</strong> và cộng dồn <strong>≤ 10 phút/tháng</strong>.</div>
+          </div>
+          <div class="visual-tile ok">
+            <div style="font-weight:800; color:var(--secondary); font-size:1.1rem;">150.000đ / tháng</div>
+            <div style="font-weight:700;">Phụ cấp Xăng xe (CN)</div>
+            <div style="font-size:0.84rem; color:var(--on-surface-variant);">Nhân viên: 100.000đ. Không đi xe công ty + đủ 96 giờ công/tháng.</div>
+          </div>
+          <div class="visual-tile ok">
+            <div style="font-weight:800; color:var(--secondary); font-size:1.1rem;">100.000đ / tháng</div>
+            <div style="font-weight:700;">Phụ cấp Nhà trọ (CN)</div>
+            <div style="font-size:0.84rem; color:var(--on-surface-variant);">Áp dụng cho Công nhân làm đủ 96 giờ công/tháng.</div>
+          </div>
+          <div class="visual-tile ok">
+            <div style="font-weight:800; color:var(--secondary); font-size:1.1rem;">100.000đ / tháng</div>
+            <div style="font-weight:700;">Phụ cấp Trách nhiệm</div>
+            <div style="font-size:0.84rem; color:var(--on-surface-variant);">Công nhân được hưởng ngay cả trong thời gian thử việc.</div>
+          </div>
+        </div>
+
+        <div class="status-card" data-status="info">
+          <ul class="visual-list">
+            <li><i data-lucide="baby" width="18" height="18" style="color:var(--primary-dark);" aria-hidden="true"></i><span><strong>Con nhỏ &lt; 6 tuổi:</strong> <strong>100.000đ/bé/tháng</strong> (nộp giấy khai sinh photo công chứng cho Nhân sự).</span></li>
+            <li><i data-lucide="shield-plus" width="18" height="18" style="color:var(--primary-dark);" aria-hidden="true"></i><span><strong>Thử việc:</strong> Nhận thêm phụ cấp BHXH <strong>21,5%</strong> theo số ngày thử việc. Thu nhập tháng thử việc từ 5.000.000đ trở lên khấu trừ 10% thuế TNCN theo luật.</span></li>
+          </ul>
+        </div>
+      `
+    },
+    {
+      chapter: 2,
+      chapterName: `Chương 2: Lương, Phụ Cấp & Thưởng`,
+      title: `Phụ cấp Học may, Thưởng Năng suất & Phúc lợi`,
+      html: `
+        <div class="info-grid-2">
+          <div class="visual-tile brand">
+            <span class="tile-icon-badge"><i data-lucide="award" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-size:0.8rem; font-weight:700; color:var(--primary-dark);">PHỤ CẤP MAY / HỌC MAY</div>
+            <div style="font-family:var(--font-headline); font-size:1.4rem; font-weight:800; color:var(--on-surface);">6.000.000đ</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">Tổng nhận trong <strong>04 tháng đầu</strong> làm việc (chỉ dành cho công nhân may/học may).</div>
+          </div>
+          <div class="visual-tile ok">
+            <span class="tile-icon-badge ok"><i data-lucide="trending-up" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-size:0.8rem; font-weight:700; color:var(--secondary);">THƯỞNG NĂNG SUẤT</div>
+            <div style="font-family:var(--font-headline); font-size:1.4rem; font-weight:800; color:var(--on-surface);">2 – 8 Triệu/tháng</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">Học may: từ tháng thứ 3 (hệ số 0.8). Có tay nghề thi đậu: hưởng sau <strong>2 ngày</strong> (hệ số 1.0).</div>
+          </div>
+        </div>
+
+        <div class="status-card" data-status="ok">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); font-weight:800; color:var(--secondary);">
+            <i data-lucide="users" width="20" height="20" aria-hidden="true"></i>
+            <span>Thưởng giới thiệu công nhân May / Học may</span>
+          </div>
+          <div class="info-grid-2">
+            <div style="background:var(--background); padding:var(--space-sm); border-radius:var(--rounded); border:1px solid var(--outline-variant);">
+              <div style="font-weight:800; font-size:1.15rem; color:var(--primary-dark);">3.000.000đ</div>
+              <div style="font-size:0.85rem;">Giới thiệu 1 bạn <strong>có tay nghề</strong> thi đậu phỏng vấn</div>
+            </div>
+            <div style="background:var(--background); padding:var(--space-sm); border-radius:var(--rounded); border:1px solid var(--outline-variant);">
+              <div style="font-weight:800; font-size:1.15rem; color:var(--primary-dark);">2.000.000đ</div>
+              <div style="font-size:0.85rem;">Giới thiệu 1 bạn vào <strong>học may</strong></div>
+            </div>
+          </div>
+          <div style="font-size:0.84rem; color:var(--on-surface-variant);">
+            Trả thưởng 2 đợt: lương tháng thứ 2 (50%) và tháng thứ 4 (50%). Điều kiện: cả hai vẫn đang làm việc tại thời điểm trả thưởng.
+          </div>
+        </div>
+
+        <div class="status-card" data-status="info">
+          <div style="font-weight:700; color:var(--primary-dark);">Được Chăm Sóc — Không chỉ là được trả lương</div>
+          <ul class="visual-list">
+            <li><i data-lucide="heart-pulse" width="18" height="18" style="color:var(--positive);" aria-hidden="true"></i><span>Khám sức khỏe định kỳ, hệ thống lọc khí/lọc bụi đạt chuẩn, đóng BHXH/BHYT đầy đủ.</span></li>
+            <li><i data-lucide="trophy" width="18" height="18" style="color:var(--primary-dark);" aria-hidden="true"></i><span>Hội thao, Đua thuyền rồng, Tiệc Tất Niên, Tết Trung Thu, Rút thăm trúng thưởng đầu năm.</span></li>
+            <li><i data-lucide="gift" width="18" height="18" style="color:var(--warning);" aria-hidden="true"></i><span>Trao thưởng con em học sinh giỏi; Quà đặc biệt thâm niên <strong>10 năm &amp; 20 năm</strong>.</span></li>
+          </ul>
+        </div>
+      `
+    },
+    {
+      chapter: 3,
+      chapterName: `Chương 3: An Ninh Nhà Máy`,
+      title: `Tốc độ an toàn 15 km/h & Quy định Nhà xe`,
+      html: `
+        <div class="svg-frame">
+          <svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="0" width="420" height="120" rx="10" fill="var(--surface-container-low)"/>
+            <!-- Speed limit 15 sign -->
+            <circle cx="95" cy="60" r="42" fill="var(--background)" stroke="var(--error)" stroke-width="8"/>
+            <text x="95" y="64" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="26" font-weight="800" fill="var(--on-surface)">15</text>
+            <text x="95" y="80" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">km/h</text>
+
+            <!-- Divider -->
+            <line x1="180" y1="20" x2="180" y2="100" stroke="var(--outline-variant)" stroke-width="2"/>
+
+            <!-- Text & Helmet Visual -->
+            <circle cx="242" cy="54" r="24" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <path d="M226 56 C226 42 258 42 258 56 Z" fill="var(--primary)"/>
+            <rect x="224" y="56" width="36" height="6" rx="3" fill="var(--primary-deep)"/>
+            <text x="242" y="96" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700" fill="var(--primary-deep)">ĐỘI NÓN BẢO HIỂM</text>
+
+            <text x="342" y="48" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800" fill="var(--error)">CHẠY CHẬM</text>
+            <text x="342" y="68" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Tối đa 15 km/h</text>
+            <text x="342" y="88" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" fill="var(--on-surface-variant)">An toàn cổng nhà máy</text>
+          </svg>
+        </div>
+
+        <h3 class="card-title">Quy định tại Nhà xe A &amp; B</h3>
+        <div class="info-grid-2">
+          <div class="visual-tile ok">
+            <div style="display:flex; align-items:center; gap:var(--space-sm); font-weight:800; color:var(--secondary);">
+              <span class="tile-icon-badge ok" style="width:32px; height:32px; margin:0;"><i data-lucide="check" width="18" height="18" aria-hidden="true"></i></span>
+              <span>NÊN LÀM</span>
+            </div>
+            <ul class="visual-list" style="margin-top:var(--space-xs);">
+              <li><i data-lucide="check-circle" width="16" height="16" style="color:var(--positive);" aria-hidden="true"></i><span>Đậu xe máy, xe đạp ngay ngắn, <strong>đúng vạch</strong>.</span></li>
+              <li><i data-lucide="check-circle" width="16" height="16" style="color:var(--positive);" aria-hidden="true"></i><span>Cất nón bảo hiểm, áo mưa gọn trong cốp.</span></li>
+              <li><i data-lucide="check-circle" width="16" height="16" style="color:var(--positive);" aria-hidden="true"></i><span><strong>Tắt máy xe. KHÔNG khóa cổ xe</strong> để bảo vệ dễ sắp xếp.</span></li>
+            </ul>
+          </div>
+
+          <div class="visual-tile no">
+            <div style="display:flex; align-items:center; gap:var(--space-sm); font-weight:800; color:var(--error);">
+              <span class="tile-icon-badge no" style="width:32px; height:32px; margin:0;"><i data-lucide="ban" width="18" height="18" aria-hidden="true"></i></span>
+              <span>CẤM ĐỂ TRONG CỐP</span>
+            </div>
+            <ul class="visual-list" style="margin-top:var(--space-xs);">
+              <li><i data-lucide="x-circle" width="16" height="16" style="color:var(--error);" aria-hidden="true"></i><span><strong>KHÔNG</strong> để vàng, tiền, giấy tờ tùy thân.</span></li>
+              <li><i data-lucide="flame" width="16" height="16" style="color:var(--error);" aria-hidden="true"></i><span><strong>KHÔNG</strong> để điện thoại, máy tính bảng, bật lửa (rất dễ cháy nổ).</span></li>
+            </ul>
+          </div>
+        </div>
+      `
+    },
+    {
+      chapter: 3,
+      chapterName: `Chương 3: An Ninh Nhà Máy`,
+      title: `Quy định trong xưởng & Hotline An Ninh`,
+      html: `
+        <div class="info-grid-2">
+          <div class="visual-tile brand">
+            <span class="tile-icon-badge"><i data-lucide="credit-card" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:700;">Chấm công &amp; Xếp hàng</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">
+              Xếp hàng không chen lấn. <strong>Tự chấm công</strong> bằng thẻ/điện thoại. <strong>Cấm chấm công thay</strong>. Thẻ hỏng báo HR.
+            </div>
+          </div>
+
+          <div class="visual-tile no">
+            <span class="tile-icon-badge no"><i data-lucide="briefcase" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:700;">Đồ cá nhân &amp; Trang phục</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">
+              <strong>Cấm</strong> mang túi xách, áo khoác, laptop vào xưởng. <strong>Cấm</strong> mặc áo có logo giống sản phẩm công ty.
+            </div>
+          </div>
+
+          <div class="visual-tile warn">
+            <span class="tile-icon-badge warn"><i data-lucide="package-x" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:700;">Mang tài sản ra ngoài</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">
+              Không tự ý mang dụng cụ, sản phẩm ra ngoài. Chỉ mang ra khi Ban Giám Đốc duyệt và báo bảo vệ.
+            </div>
+          </div>
+
+          <div class="visual-tile no">
+            <span class="tile-icon-badge no"><i data-lucide="shield-alert" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:700;">Trật tự &amp; An toàn</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">
+              <strong>Cấm</strong> cãi nhau, đánh nhau, cờ bạc, cho vay nặng lãi, dùng điện thoại hay ngủ trong giờ làm.
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency Hotline Visual Card -->
+        <div class="status-card" data-status="alert" style="padding: var(--space-lg);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-md); flex-wrap:wrap;">
+            <div>
+              <div style="display:flex; align-items:center; gap:var(--space-xs); color:var(--error); font-weight:800; font-size:0.875rem;">
+                <i data-lucide="siren" width="20" height="20" aria-hidden="true"></i>
+                <span>TRƯỜNG HỢP KHẨN CẤP</span>
+              </div>
+              <div style="font-weight:700; margin-top:4px;">Thấy trộm cắp, vũ khí, khói lửa → Báo bảo vệ ngay!</div>
+            </div>
+            <div style="background:var(--error); color:var(--on-error); padding:var(--space-sm) var(--space-md); border-radius:var(--rounded); text-align:center;">
+              <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.04em;">HOTLINE AN NINH</div>
+              <div style="font-family:var(--font-mono); font-size:1.35rem; font-weight:700;">3500 - 4073</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      chapter: 4,
+      chapterName: `Chương 4: Quản Lý Chất Lượng (QA)`,
+      title: `Nguyên tắc 3 KHÔNG & Tự kiểm tra Mắt – Tay`,
+      html: `
+        <div class="status-card" data-status="info">
+          <div style="font-weight:700; color:var(--primary-dark);">Chất lượng = Đúng yêu cầu khách hàng</div>
+          <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+            Mỗi công đoạn tự xây dựng chất lượng tại chỗ (<strong>BIQ</strong>), làm đúng ngay từ đầu — không chờ QA kiểm mới phát hiện lỗi.
+          </p>
+        </div>
+
+        <h3 class="card-title">Nguyên tắc 3 KHÔNG</h3>
+        <div class="info-grid-3">
+          <div class="visual-tile no" style="text-align:center; align-items:center;">
+            <span class="tile-icon-badge no"><i data-lucide="inbox" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:800; color:var(--error);">1. KHÔNG NHẬN</div>
+            <div style="font-size:0.85rem;">Hàng lỗi từ công đoạn trước</div>
+          </div>
+          <div class="visual-tile no" style="text-align:center; align-items:center;">
+            <span class="tile-icon-badge no"><i data-lucide="scissors" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:800; color:var(--error);">2. KHÔNG LÀM RA</div>
+            <div style="font-size:0.85rem;">Sản phẩm lỗi tại vị trí mình</div>
+          </div>
+          <div class="visual-tile no" style="text-align:center; align-items:center;">
+            <span class="tile-icon-badge no"><i data-lucide="send" width="20" height="20" aria-hidden="true"></i></span>
+            <div style="font-weight:800; color:var(--error);">3. KHÔNG CHUYỂN</div>
+            <div style="font-size:0.85rem;">Hàng lỗi đi tiếp công đoạn sau</div>
+          </div>
+        </div>
+
+        <div style="background:var(--primary); color:var(--on-primary); border-radius:var(--rounded); padding:var(--space-sm) var(--space-md); text-align:center; font-weight:800; font-size:0.95rem;">
+          HÀNG LỖI → DỪNG → ĐỂ RIÊNG → BÁO NGAY
+        </div>
+
+        <h3 class="card-title">Tự kiểm tra bằng MẮT và TAY</h3>
+        <div class="info-grid-2">
+          <div class="visual-tile brand">
+            <div style="display:flex; align-items:center; gap:var(--space-sm);">
+              <span class="tile-icon-badge" style="margin:0;"><i data-lucide="eye" width="20" height="20" aria-hidden="true"></i></span>
+              <span style="font-weight:800; font-size:1.05rem;">MẮT (NHÌN)</span>
+            </div>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+              Quan sát kỹ đường may bị bỏ mũi, đứt chỉ, lệch màu, vết bẩn…
+            </p>
+          </div>
+          <div class="visual-tile brand">
+            <div style="display:flex; align-items:center; gap:var(--space-sm);">
+              <span class="tile-icon-badge" style="margin:0;"><i data-lucide="hand" width="20" height="20" aria-hidden="true"></i></span>
+              <span style="font-weight:800; font-size:1.05rem;">TAY (SỜ)</span>
+            </div>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+              Cảm nhận độ phẳng, bàn máy rung bất thường. <strong>Thấy lạ → DỪNG MÁY, báo tổ trưởng!</strong>
+            </p>
+          </div>
+        </div>
+      `
+    },
+    {
+      chapter: 4,
+      chapterName: `Chương 4: Quản Lý Chất Lượng (QA)`,
+      title: `Kiểm soát kim loại & 3 Bước xử lý gãy kim`,
+      html: `
+        <div class="status-card" data-status="ok">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); font-weight:800; color:var(--secondary);">
+            <i data-lucide="info" width="18" height="18" aria-hidden="true"></i>
+            <span>An tâm: KHÔNG bị phạt vì gãy kim! Chỉ cần làm ĐÚNG quy trình</span>
+          </div>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+            Kiểm soát kim loại giúp bảo vệ an toàn cho bạn, cho sản phẩm và cho khách hàng sử dụng.
+          </p>
+        </div>
+
+        <!-- 3-Step Visual Flowchart SVG -->
+        <div class="svg-frame">
+          <div style="font-weight:800; color:var(--primary-deep); font-size:0.95rem;">QUY TRÌNH 3 BƯỚC XỬ LÝ KHI GÃY KIM</div>
+          <svg viewBox="0 0 420 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="0" width="420" height="128" rx="10" fill="var(--background)"/>
+            <!-- Step 1 -->
+            <rect x="10" y="14" width="118" height="100" rx="10" fill="var(--error-bg)" stroke="var(--error)" stroke-width="2"/>
+            <circle cx="69" cy="40" r="14" fill="var(--error)"/>
+            <text x="69" y="45" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800" fill="var(--on-error)">1</text>
+            <text x="69" y="72" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="var(--error)">DỪNG MÁY</text>
+            <text x="69" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="var(--on-surface)">Ngừng may ngay</text>
+
+            <path d="M132 64 L145 64" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="143,59 151,64 143,69" fill="var(--primary)"/>
+
+            <!-- Step 2 -->
+            <rect x="152" y="14" width="118" height="100" rx="10" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="2"/>
+            <circle cx="211" cy="40" r="14" fill="var(--warning)"/>
+            <text x="211" y="45" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800" fill="var(--on-primary)">2</text>
+            <text x="211" y="72" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="800" fill="var(--warning)">GIỮ NGUYÊN</text>
+            <text x="211" y="88" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="var(--on-surface)">Sản phẩm trên máy</text>
+
+            <path d="M274 64 L287 64" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="285,59 293,64 285,69" fill="var(--primary)"/>
+
+            <!-- Step 3 -->
+            <rect x="294" y="14" width="116" height="100" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="352" cy="40" r="14" fill="var(--primary)"/>
+            <text x="352" y="45" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800" fill="var(--on-primary)">3</text>
+            <text x="352" y="72" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="var(--primary-deep)">BÁO NGAY</text>
+            <text x="352" y="88" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="var(--on-surface)">Tổ trưởng / Buddy</text>
+          </svg>
+        </div>
+
+        <div class="status-card" data-status="alert">
+          <div style="font-weight:800; color:var(--error);">TUYỆT ĐỐI KHÔNG ĐƯỢC:</div>
+          <div style="font-size:0.9375rem;">Không tự lấy kim mới thay vào • Không bỏ sản phẩm đi! (Không tuân thủ quy trình = Vi phạm nghiêm trọng).</div>
+        </div>
+
+        <div class="visual-tile brand">
+          <div style="font-weight:800; color:var(--primary-dark);">4 Quy tắc kiểm soát dụng cụ kim loại</div>
+          <ul class="visual-list">
+            <li><i data-lucide="hash" width="16" height="16" style="color:var(--primary-dark);" aria-hidden="true"></i><span><strong>Có mã số:</strong> Mọi dụng cụ có mã số kiểm soát; mũi kéo mài tù 2mm.</span></li>
+            <li><i data-lucide="lock" width="16" height="16" style="color:var(--primary-dark);" aria-hidden="true"></i><span><strong>Giữ gọn:</strong> Buộc gọn hoặc cất trong tủ (Tổ trưởng kiểm đầu ca, bàn giao cuối ca).</span></li>
+            <li><i data-lucide="wrench" width="16" height="16" style="color:var(--primary-dark);" aria-hidden="true"></i><span><strong>Hư hỏng:</strong> Rỉ, cùn, hỏng → báo sửa hoặc đổi.</span></li>
+            <li><i data-lucide="ban" width="16" height="16" style="color:var(--error);" aria-hidden="true"></i><span><strong>Không mang vào:</strong> Không mang kim, kéo, vật sắc từ bên ngoài.</span></li>
+          </ul>
+        </div>
+      `
+    },
+    {
+      chapter: 5,
+      chapterName: `Chương 5: Văn Hóa, Kỷ Luật & Công Đoàn`,
+      title: `4 Phẩm chất cốt lõi, Kỷ luật & Nghỉ đúng cách`,
+      html: `
+        <h3 class="card-title">4 Phẩm chất cốt lõi của thành viên May An Lợi</h3>
+        <div class="info-grid-2">
+          <div class="visual-tile brand">
+            <div style="font-weight:800; color:var(--primary-dark);">1. Trung Thực</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">Nói đúng sự thật — kể cả khi đó là lỗi của mình.</div>
+          </div>
+          <div class="visual-tile brand">
+            <div style="font-weight:800; color:var(--primary-dark);">2. Tin Tưởng</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">Được tin để làm — không phải xin phép từng bước nhỏ.</div>
+          </div>
+          <div class="visual-tile brand">
+            <div style="font-weight:800; color:var(--primary-dark);">3. Tôn Trọng</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">Không phân biệt đối xử, không la hét — giám sát bằng tiêu chuẩn.</div>
+          </div>
+          <div class="visual-tile brand">
+            <div style="font-weight:800; color:var(--primary-dark);">4. Quan Tâm</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">Đồng nghiệp, cấp trên sẵn sàng hỗ trợ khi bạn gặp khó khăn.</div>
+          </div>
+        </div>
+
+        <div class="status-card" data-status="warn">
+          <div style="font-weight:800; color:var(--warning);">Vi phạm ảnh hưởng trực tiếp đến quyền lợi của bạn</div>
+          <ul class="visual-list">
+            <li><i data-lucide="clock-alert" width="16" height="16" style="color:var(--warning);" aria-hidden="true"></i><span>Đi trễ <strong>&gt; 3 lần/tháng</strong> hoặc cộng dồn <strong>&gt; 10 phút/tháng</strong> → Mất chuyên cần 200.000đ.</span></li>
+            <li><i data-lucide="calendar-x" width="16" height="16" style="color:var(--warning);" aria-hidden="true"></i><span>Nghỉ không lý do → Ảnh hưởng xét thưởng gắn bó &amp; thi đua.</span></li>
+            <li><i data-lucide="shield-x" width="16" height="16" style="color:var(--error);" aria-hidden="true"></i><span>Vi phạm an toàn hoặc vi phạm nghiêm trọng (trộm cắp, đánh nhau, chất kích thích) → Xử lý theo Nội quy lao động.</span></li>
+          </ul>
+        </div>
+
+        <div class="info-grid-2">
+          <div class="visual-tile ok">
+            <div style="font-weight:800; color:var(--secondary);">Muốn nghỉ? Báo trước đúng luật</div>
+            <div style="font-size:0.85rem;">• Thử việc: báo trước <strong>3 ngày</strong><br>• Chính thức: báo trước <strong>30 ngày</strong><br>→ Trả đủ công, chốt sổ BHXH đúng hạn, được xem xét quay lại.</div>
+          </div>
+          <div class="visual-tile no">
+            <div style="font-weight:800; color:var(--error);">Nếu bỏ việc ngang</div>
+            <div style="font-size:0.85rem;">Chậm chốt sổ BHXH, mất thưởng gắn bó đang xét, khó quay lại làm việc. Hãy nói với Buddy hoặc HR trước!</div>
+          </div>
+        </div>
+      `
+    },
+    {
+      chapter: 5,
+      chapterName: `Chương 5: Văn Hóa, Kỷ Luật & Công Đoàn`,
+      title: `Kênh hỗ trợ Công đoàn & Người đồng hành (Buddy)`,
+      html: `
+        <div class="status-card" data-status="info" style="border-left-width: 5px;">
+          <div style="font-weight:800; font-size:1.05rem; color:var(--primary-deep);">
+            Khi gặp vấn đề, trừ lương sai, quấy rối hoặc chưa hiểu việc — Hãy chọn 1 trong 3 cách báo cho Công đoàn
+          </div>
+        </div>
+
+        <div class="step-list">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <div style="font-weight:700;">Đưa ảnh mặt Ủy viên Công đoàn</div>
+              <div style="font-size:0.9rem; color:var(--on-surface-variant);">Ảnh được dán tại chuyền — hãy tìm đúng người đó và ra dấu.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <div style="font-weight:700;">Nhắn tin Zalo</div>
+              <div style="font-size:0.9rem; color:var(--on-surface-variant);">Nhắn tin trực tiếp qua Zalo cho Ủy viên Công đoàn phụ trách khu vực của bạn.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <div style="font-weight:700;">Viết giấy hoặc quay video ngôn ngữ ký hiệu</div>
+              <div style="font-size:0.9rem; color:var(--on-surface-variant);">Viết ra giấy hoặc quay video ngôn ngữ ký hiệu rồi gửi cho Tổ trưởng Công đoàn.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-card" data-status="ok">
+          <div style="display:flex; align-items:flex-start; gap:var(--space-sm);">
+            <i data-lucide="lock" width="20" height="20" style="color:var(--positive); flex-shrink:0; margin-top:2px;" aria-hidden="true"></i>
+            <div style="font-weight:700; color:var(--secondary);">
+              Cam kết bảo mật: Mọi thông tin được giữ bí mật. Công đoàn sẽ phản hồi bằng tin nhắn.
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid-2">
+          <div class="visual-tile brand">
+            <div style="font-weight:800; color:var(--primary-dark);">Kênh hỗ trợ khác</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">
+              • <strong>Buddy</strong>: Người đồng hành hỏi khi vướng mắc<br>
+              • <strong>Thùng thư &amp; QR</strong>: Gửi góp ý ẩn danh<br>
+              • <strong>Open Talk</strong>: Tuần cuối mỗi Quý
+            </div>
+          </div>
+          <div class="visual-tile brand">
+            <div style="font-weight:800; color:var(--primary-dark);">Quyền lợi Công đoàn</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">
+              Đoàn phí <strong>30.000đ/tháng</strong>. Thăm hỏi kết hôn, hiếu, sinh con (200k), nằm viện (200k–300k), bệnh nặng (2 triệu). Gửi ảnh giấy tờ qua Zalo — không cần nói bằng lời.
+            </div>
+          </div>
+        </div>
+      `
+    }
+  ];
+
+  // ==================== QUIZ DATA (6 QUESTIONS) ====================
+  const QUIZ_QUESTIONS = [
+    {
+      topic: `Chương 1 • App Gaia`,
+      question: `Khi đăng nhập ứng dụng Gaia (Workforce Cloud) lần đầu, Mã Công ty cần nhập là gì và mật khẩu mặc định là gì?`,
+      options: [
+        `Mã công ty ET, mật khẩu là 6 số cuối căn cước công dân`,
+        `Mã công ty MAL, mật khẩu là ngày tháng năm sinh`,
+        `Mã công ty TDV, mật khẩu mặc định là 123456`
+      ],
+      correctIndex: 0,
+      explanation: `Nhập Mã Công ty là ET, Mã nhân viên (ví dụ TDV0012345) và mật khẩu ban đầu là 6 số cuối CCCD.`
+    },
+    {
+      topic: `Chương 2 • Lương & Phụ cấp`,
+      question: `Mức lương cơ bản tại May An Lợi là bao nhiêu và trong thời gian thử việc bạn được hưởng tỷ lệ thế nào?`,
+      options: [
+        `5.500.000 VNĐ — thử việc hưởng 85% lương cơ bản`,
+        `6.100.000 VNĐ — thử việc hưởng 100% lương cơ bản`,
+        `6.100.000 VNĐ — thử việc hưởng 80% lương cơ bản`
+      ],
+      correctIndex: 1,
+      explanation: `Lương cơ bản là 6.100.000 VNĐ và được hưởng 100% trong suốt thời gian thử việc.`
+    },
+    {
+      topic: `Chương 3 • An ninh nhà máy`,
+      question: `Tốc độ chạy xe tối đa trong khuôn viên nhà máy là bao nhiêu và số Hotline An ninh khẩn cấp là số nào?`,
+      options: [
+        `Tối đa 25 km/h — Hotline 113`,
+        `Tối đa 15 km/h — Hotline 3500 - 4073`,
+        `Tối đa 30 km/h — Hotline 2811 - 8077`
+      ],
+      correctIndex: 1,
+      explanation: `Bạn phải chạy chậm tối đa 15 km/h, đội nón bảo hiểm và ghi nhớ Hotline An ninh: 3500 - 4073.`
+    },
+    {
+      topic: `Chương 3 • Nhà xe A & B`,
+      question: `Khi gửi xe tại Nhà xe A và B, vật dụng nào TUYỆT ĐỐI KHÔNG được để trong cốp xe?`,
+      options: [
+        `Nón bảo hiểm và áo mưa`,
+        `Tiền, vàng, giấy tờ, điện thoại, máy tính bảng và bật lửa`,
+        `Khăn lau yên xe`
+      ],
+      correctIndex: 1,
+      explanation: `Không để tài sản giá trị (vàng, tiền, giấy tờ) và vật dễ cháy nổ (điện thoại, máy tính bảng, bật lửa) trong cốp xe; tắt máy và không khóa cổ xe.`
+    },
+    {
+      topic: `Chương 4 • Quản lý chất lượng QA`,
+      question: `Khi bị gãy kim trong lúc may, bạn phải thực hiện đúng 3 bước nào sau đây?`,
+      options: [
+        `Tự lấy kim mới thay vào rồi tiếp tục may`,
+        `Dừng máy → Giữ nguyên sản phẩm trên máy → Báo ngay cho Tổ trưởng / Bạn đồng hành`,
+        `Bỏ sản phẩm vào thùng rác rồi lấy sản phẩm khác`
+      ],
+      correctIndex: 1,
+      explanation: `Bạn không bị phạt vì gãy kim. Hãy Dừng máy → Giữ nguyên sản phẩm đang may trên máy → Báo ngay Tổ trưởng/Bạn đồng hành hỗ trợ.`
+    },
+    {
+      topic: `Chương 5 • Công đoàn & Buddy`,
+      question: `Khi gặp vấn đề, trừ lương sai, quấy rối hoặc chưa hiểu việc, bạn chọn 1 trong 3 cách nào để báo cho Công đoàn?`,
+      options: [
+        `Đưa ảnh mặt Ủy viên Công đoàn tại chuyền, nhắn tin Zalo, hoặc viết giấy / quay video ngôn ngữ ký hiệu gửi Tổ trưởng Công đoàn`,
+        `Tự ý nghỉ việc ngay mà không báo cho ai`,
+        `Giữ im lặng chờ đến cuối năm`
+      ],
+      correctIndex: 0,
+      explanation: `Mọi thông tin được giữ bí mật. Công đoàn sẽ phản hồi bằng tin nhắn để hỗ trợ bạn kịp thời.`
+    }
+  ];
+
+  // ==================== APP STATE ====================
+  let appState = {
+    completions: []
+  };
+
+  let currentView = `cover`;
+  let currentLessonIdx = 0;
+  let lessonCountdownTimer = null;
+  let lessonSecondsLeft = 4;
+
+  let quizIdx = 0;
+  let quizAnswers = [];
+  let quizAnsweredCurrent = false;
+  let lastSubmittedResult = null;
+
+  let doneCountdownTimer = null;
+  let adminAuthenticated = false;
+
+  const ADMIN_PIN = `8888`;
+  const OPTION_LETTERS = [`A`, `B`, `C`];
+
+  // ==================== INITIALIZATION & PERSISTENCE ====================
+  async function initApp() {
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && Array.isArray(saved.completions)) {
+          appState.completions = saved.completions;
+        }
+      }
+    } catch (err) {
+      // Safe fallback to empty state if shim unavailable
+    }
+
+    renderIcons();
+    showView(`cover`);
+
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+      window.notebookAppApi.notifyAppReady();
+    }
+  }
+
+  async function saveAppState() {
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        await window.notebookAppApi.setAppState({ completions: appState.completions });
+      }
+    } catch (err) {
+      // Ignore persistence errors silently in preview
+    }
+  }
+
+  function renderIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  }
+
+  // ==================== VIEW ROUTER ====================
+  function showView(viewId) {
+    currentView = viewId;
+    const panels = document.querySelectorAll('.view-panel');
+    panels.forEach(function (panel) {
+      panel.classList.remove('active');
+    });
+
+    const target = document.getElementById(`view-${viewId}`);
+    if (target) target.classList.add('active');
+
+    const progressWrap = document.getElementById(`header-progress-wrap`);
+    const lessonFooter = document.getElementById(`lesson-footer`);
+    const headerChip = document.getElementById(`header-status-chip`);
+
+    if (viewId === `lesson`) {
+      if (progressWrap) progressWrap.style.display = `block`;
+      if (lessonFooter) lessonFooter.style.display = `flex`;
+      if (headerChip) headerChip.textContent = `Bài học`;
+    } else if (viewId === `quiz`) {
+      if (progressWrap) progressWrap.style.display = `block`;
+      if (lessonFooter) lessonFooter.style.display = `none`;
+      if (headerChip) headerChip.textContent = `Kiểm tra`;
+    } else if (viewId === `confirm` || viewId === `done`) {
+      if (progressWrap) progressWrap.style.display = `none`;
+      if (lessonFooter) lessonFooter.style.display = `none`;
+      if (headerChip) headerChip.textContent = `Hoàn thành`;
+    } else if (viewId === `admin`) {
+      if (progressWrap) progressWrap.style.display = `none`;
+      if (lessonFooter) lessonFooter.style.display = `none`;
+      if (headerChip) headerChip.textContent = `Admin / HR`;
+    } else {
+      if (progressWrap) progressWrap.style.display = `none`;
+      if (lessonFooter) lessonFooter.style.display = `none`;
+      if (headerChip) headerChip.textContent = `Định hướng 2026`;
+    }
+
+    window.scrollTo({ top: 0, behavior: `smooth` });
+  }
+
+  // ==================== LESSON ENGINE (4s COUNTDOWN PER PAGE) ====================
+  function startEbook() {
+    clearLessonTimer();
+    clearDoneTimer();
+    currentLessonIdx = 0;
+    quizIdx = 0;
+    quizAnswers = [];
+    quizAnsweredCurrent = false;
+    lastSubmittedResult = null;
+    renderLessonPage(0);
+    showView(`lesson`);
+  }
+
+  function renderLessonPage(idx) {
+    const page = LESSON_PAGES[idx];
+    if (!page) return;
+
+    const host = document.getElementById(`lesson-content-host`);
+    if (host) {
+      host.innerHTML = `
+        <span class="chapter-kicker">
+          <i data-lucide="layers" width="15" height="15" aria-hidden="true"></i>
+          ${page.chapterName}
+        </span>
+        <h2 class="page-title">${page.title}</h2>
+        ${page.html}
+      `;
+    }
+
+    const total = LESSON_PAGES.length;
+    const pct = Math.round(((idx + 1) / total) * 100);
+    const progLabel = document.getElementById(`progress-label`);
+    const progPct = document.getElementById(`progress-percent`);
+    const progFill = document.getElementById(`progress-fill`);
+    if (progLabel) progLabel.textContent = `Chương ${page.chapter} • Trang ${idx + 1} / ${total}`;
+    if (progPct) progPct.textContent = `${pct}%`;
+    if (progFill) progFill.style.width = `${pct}%`;
+
+    const prevBtn = document.getElementById(`btn-prev-lesson`);
+    if (prevBtn) {
+      prevBtn.innerHTML = idx === 0
+        ? `<i data-lucide="home" width="18" height="18" aria-hidden="true"></i><span>Trang bìa</span>`
+        : `<i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i><span>Quay lại</span>`;
+    }
+
+    renderIcons();
+    startLessonCountdown(idx === total - 1);
+  }
+
+  function clearLessonTimer() {
+    if (lessonCountdownTimer !== null) {
+      clearInterval(lessonCountdownTimer);
+      lessonCountdownTimer = null;
+    }
+  }
+
+  function startLessonCountdown(isLastLesson) {
+    clearLessonTimer();
+    lessonSecondsLeft = 4;
+
+    const nextBtn = document.getElementById(`btn-next-lesson`);
+    const nextLabel = document.getElementById(`btn-next-label`);
+    const banner = document.getElementById(`lesson-countdown-banner`);
+    const bannerText = document.getElementById(`lesson-countdown-text`);
+    const barFill = document.getElementById(`lesson-countdown-bar`);
+
+    const finalText = isLastLesson ? `Làm bài Quiz` : `Tiếp theo`;
+
+    function updateCountdownUi() {
+      if (lessonSecondsLeft > 0) {
+        if (nextBtn) nextBtn.disabled = true;
+        if (nextLabel) nextLabel.textContent = `${finalText} (${lessonSecondsLeft}s)`;
+        if (banner) banner.classList.remove(`ready`);
+        if (bannerText) bannerText.textContent = `Vui lòng đọc kỹ nội dung (${lessonSecondsLeft}s)`;
+        if (barFill) {
+          const donePct = ((4 - lessonSecondsLeft) / 4) * 100;
+          barFill.style.width = `${donePct}%`;
+        }
+      } else {
+        if (nextBtn) nextBtn.disabled = false;
+        if (nextLabel) nextLabel.textContent = finalText;
+        if (banner) banner.classList.add(`ready`);
+        if (bannerText) bannerText.textContent = `Đã sẵn sàng chuyển trang!`;
+        if (barFill) barFill.style.width = `100%`;
+      }
+    }
+
+    updateCountdownUi();
+
+    lessonCountdownTimer = setInterval(function () {
+      lessonSecondsLeft -= 1;
+      updateCountdownUi();
+      if (lessonSecondsLeft <= 0) {
+        clearLessonTimer();
+      }
+    }, 1000);
+  }
+
+  function prevLessonPage() {
+    clearLessonTimer();
+    if (currentLessonIdx === 0) {
+      showView(`cover`);
+      return;
+    }
+    currentLessonIdx -= 1;
+    renderLessonPage(currentLessonIdx);
+    window.scrollTo({ top: 0, behavior: `smooth` });
+  }
+
+  function nextLessonPage() {
+    if (lessonSecondsLeft > 0) return;
+    clearLessonTimer();
+    if (currentLessonIdx < LESSON_PAGES.length - 1) {
+      currentLessonIdx += 1;
+      renderLessonPage(currentLessonIdx);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    } else {
+      startQuiz();
+    }
+  }
+
+  // ==================== QUIZ ENGINE ====================
+  function startQuiz() {
+    quizIdx = 0;
+    quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+    quizAnsweredCurrent = false;
+    renderQuizQuestion(0);
+    showView(`quiz`);
+  }
+
+  function renderQuizQuestion(idx) {
+    const q = QUIZ_QUESTIONS[idx];
+    if (!q) return;
+
+    quizAnsweredCurrent = false;
+
+    const total = QUIZ_QUESTIONS.length;
+    const pct = Math.round(((idx + 1) / total) * 100);
+    const progLabel = document.getElementById(`progress-label`);
+    const progPct = document.getElementById(`progress-percent`);
+    const progFill = document.getElementById(`progress-fill`);
+    if (progLabel) progLabel.textContent = `Kiểm tra • Câu ${idx + 1} / ${total}`;
+    if (progPct) progPct.textContent = `${pct}%`;
+    if (progFill) progFill.style.width = `${pct}%`;
+
+    const qNumEl = document.getElementById(`quiz-q-num`);
+    const qTotalEl = document.getElementById(`quiz-q-total`);
+    const topicEl = document.getElementById(`quiz-topic-chip`);
+    const qTextEl = document.getElementById(`quiz-question-text`);
+    const optionsEl = document.getElementById(`quiz-options-list`);
+    const feedbackEl = document.getElementById(`quiz-feedback-box`);
+    const nextBtn = document.getElementById(`quiz-next-btn`);
+    const nextLabel = document.getElementById(`quiz-next-label`);
+
+    if (qNumEl) qNumEl.textContent = String(idx + 1);
+    if (qTotalEl) qTotalEl.textContent = String(total);
+    if (topicEl) topicEl.textContent = q.topic;
+    if (qTextEl) qTextEl.textContent = q.question;
+    if (feedbackEl) feedbackEl.style.display = `none`;
+    if (nextBtn) nextBtn.disabled = true;
+    if (nextLabel) nextLabel.textContent = `Chọn 1 đáp án ở trên`;
+
+    if (optionsEl) {
+      let html = ``;
+      q.options.forEach(function (optText, optIndex) {
+        html += `
+          <button type="button" class="quiz-option" id="quiz-opt-${optIndex}" onclick="selectQuizOption(${optIndex})">
+            <span class="quiz-option-letter">${OPTION_LETTERS[optIndex]}</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      });
+      optionsEl.innerHTML = html;
+    }
+    renderIcons();
+  }
+
+  function selectQuizOption(optIndex) {
+    if (quizAnsweredCurrent) return;
+    quizAnsweredCurrent = true;
+    quizAnswers[quizIdx] = optIndex;
+
+    const q = QUIZ_QUESTIONS[quizIdx];
+    const isCorrect = optIndex === q.correctIndex;
+
+    q.options.forEach(function (_, i) {
+      const btn = document.getElementById(`quiz-opt-${i}`);
+      if (!btn) return;
+      btn.disabled = true;
+      if (i === q.correctIndex) {
+        btn.classList.add(`selected-correct`);
+      } else if (i === optIndex && !isCorrect) {
+        btn.classList.add(`selected-wrong`);
+      }
+    });
+
+    const feedbackEl = document.getElementById(`quiz-feedback-box`);
+    const feedbackTitle = document.getElementById(`quiz-feedback-title`);
+    const feedbackDesc = document.getElementById(`quiz-feedback-desc`);
+    if (feedbackEl) {
+      feedbackEl.style.display = `flex`;
+      feedbackEl.setAttribute(`data-status`, isCorrect ? `ok` : `alert`);
+    }
+    if (feedbackTitle) {
+      feedbackTitle.style.color = isCorrect ? `var(--secondary)` : `var(--error)`;
+      feedbackTitle.textContent = isCorrect ? `Chính xác!` : `Chưa chính xác — Đáp án đúng là ${OPTION_LETTERS[q.correctIndex]}`;
+    }
+    if (feedbackDesc) {
+      feedbackDesc.textContent = q.explanation;
+    }
+
+    const nextBtn = document.getElementById(`quiz-next-btn`);
+    const nextLabel = document.getElementById(`quiz-next-label`);
+    if (nextBtn) nextBtn.disabled = false;
+    if (nextLabel) {
+      nextLabel.textContent = quizIdx < QUIZ_QUESTIONS.length - 1 ? `Câu tiếp theo` : `Nhập thông tin xác nhận`;
+    }
+  }
+
+  function nextQuizQuestion() {
+    if (!quizAnsweredCurrent) return;
+    if (quizIdx < QUIZ_QUESTIONS.length - 1) {
+      quizIdx += 1;
+      renderQuizQuestion(quizIdx);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    } else {
+      openConfirmationScreen();
+    }
+  }
+
+  function computeQuizScore() {
+    let correct = 0;
+    QUIZ_QUESTIONS.forEach(function (q, i) {
+      if (quizAnswers[i] === q.correctIndex) correct += 1;
+    });
+    return correct;
+  }
+
+  // ==================== CONFIRMATION & 3s AUTO-RETURN ====================
+  function openConfirmationScreen() {
+    const score = computeQuizScore();
+    const preview = document.getElementById(`confirm-score-preview`);
+    if (preview) preview.textContent = `${score} / ${QUIZ_QUESTIONS.length} câu đúng`;
+
+    const nameInput = document.getElementById(`input-fullname`);
+    const codeInput = document.getElementById(`input-empcode`);
+    const errEl = document.getElementById(`confirm-error-msg`);
+    if (nameInput) nameInput.value = ``;
+    if (codeInput) codeInput.value = ``;
+    if (errEl) {
+      errEl.classList.remove(`visible`);
+      errEl.textContent = ``;
+    }
+
+    showView(`confirm`);
+  }
+
+  async function submitLearnerConfirmation() {
+    const nameInput = document.getElementById(`input-fullname`);
+    const codeInput = document.getElementById(`input-empcode`);
+    const errEl = document.getElementById(`confirm-error-msg`);
+
+    const fullName = nameInput ? nameInput.value.trim() : ``;
+    const empCode = codeInput ? codeInput.value.trim().toUpperCase() : ``;
+
+    if (!fullName || !empCode) {
+      if (errEl) {
+        errEl.textContent = `Vui lòng nhập đầy đủ Họ và tên và Mã số nhân viên (ví dụ: TDV0012345).`;
+        errEl.classList.add(`visible`);
+      }
+      return;
+    }
+
+    if (errEl) {
+      errEl.classList.remove(`visible`);
+      errEl.textContent = ``;
+    }
+
+    const score = computeQuizScore();
+    const total = QUIZ_QUESTIONS.length;
+    const now = new Date();
+    const timestamp = formatVietnamTimestamp(now);
+
+    const record = {
+      id: `${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      fullName: fullName,
+      empCode: empCode,
+      score: score,
+      total: total,
+      completedAt: timestamp
+    };
+
+    appState.completions.push(record);
+    await saveAppState();
+
+    const doneName = document.getElementById(`done-name`);
+    const doneCode = document.getElementById(`done-empcode`);
+    const doneScore = document.getElementById(`done-score`);
+    if (doneName) doneName.textContent = fullName;
+    if (doneCode) doneCode.textContent = empCode;
+    if (doneScore) doneScore.textContent = `${score} / ${total} điểm`;
+
+    showView(`done`);
+    renderIcons();
+    startDoneAutoReturnCountdown();
+  }
+
+  function formatVietnamTimestamp(dateObj) {
+    const pad = function (n) { return String(n).padStart(2, `0`); };
+    const d = pad(dateObj.getDate());
+    const m = pad(dateObj.getMonth() + 1);
+    const y = dateObj.getFullYear();
+    const hh = pad(dateObj.getHours());
+    const mm = pad(dateObj.getMinutes());
+    return `${d}/${m}/${y} ${hh}:${mm}`;
+  }
+
+  function clearDoneTimer() {
+    if (doneCountdownTimer !== null) {
+      clearInterval(doneCountdownTimer);
+      doneCountdownTimer = null;
+    }
+  }
+
+  function startDoneAutoReturnCountdown() {
+    clearDoneTimer();
+    let sec = 3;
+    const numEl = document.getElementById(`done-countdown-num`);
+    const textEl = document.getElementById(`done-countdown-text`);
+
+    function updateUi() {
+      if (numEl) numEl.textContent = String(sec);
+      if (textEl) textEl.textContent = String(sec);
+    }
+    updateUi();
+
+    doneCountdownTimer = setInterval(function () {
+      sec -= 1;
+      if (sec <= 0) {
+        clearDoneTimer();
+        returnToCoverNow();
+      } else {
+        updateUi();
+      }
+    }, 1000);
+  }
+
+  function returnToCoverNow() {
+    clearDoneTimer();
+    clearLessonTimer();
+    currentLessonIdx = 0;
+    quizIdx = 0;
+    quizAnswers = [];
+    quizAnsweredCurrent = false;
+    showView(`cover`);
+    renderIcons();
+  }
+
+  // ==================== ADMIN / HR PORTAL (PIN 8888) ====================
+  function openAdminGate() {
+    clearLessonTimer();
+    clearDoneTimer();
+    adminAuthenticated = false;
+
+    const pinInput = document.getElementById(`admin-pin-input`);
+    const pinErr = document.getElementById(`admin-pin-error`);
+    const gate = document.getElementById(`admin-pin-gate`);
+    const dash = document.getElementById(`admin-dashboard`);
+    const fb = document.getElementById(`hr-feedback-msg`);
+    const er = document.getElementById(`hr-error-msg`);
+
+    if (pinInput) pinInput.value = ``;
+    if (pinErr) {
+      pinErr.classList.remove(`visible`);
+      pinErr.textContent = ``;
+    }
+    if (fb) fb.classList.remove(`visible`);
+    if (er) er.classList.remove(`visible`);
+    if (gate) gate.style.display = `flex`;
+    if (dash) dash.style.display = `none`;
+
+    showView(`admin`);
+    renderIcons();
+  }
+
+  function handlePinInput(inputEl) {
+    if (!inputEl) return;
+    inputEl.value = inputEl.value.replace(/[^0-9]/g, ``).slice(0, 4);
+    const pinErr = document.getElementById(`admin-pin-error`);
+    if (pinErr) pinErr.classList.remove(`visible`);
+  }
+
+  function verifyAdminPin() {
+    const pinInput = document.getElementById(`admin-pin-input`);
+    const pinErr = document.getElementById(`admin-pin-error`);
+    const entered = pinInput ? pinInput.value.trim() : ``;
+
+    if (entered !== ADMIN_PIN) {
+      if (pinErr) {
+        pinErr.textContent = `Mã PIN không chính xác. Vui lòng nhập lại mã PIN quản trị.`;
+        pinErr.classList.add(`visible`);
+      }
+      if (pinInput) {
+        pinInput.value = ``;
+        pinInput.focus();
+      }
+      return;
+    }
+
+    adminAuthenticated = true;
+    if (pinInput) pinInput.value = ``;
+    const gate = document.getElementById(`admin-pin-gate`);
+    const dash = document.getElementById(`admin-dashboard`);
+    if (gate) gate.style.display = `none`;
+    if (dash) dash.style.display = `flex`;
+
+    renderAdminDashboard();
+    renderIcons();
+  }
+
+  function exitAdminToCover() {
+    adminAuthenticated = false;
+    const pinInput = document.getElementById(`admin-pin-input`);
+    if (pinInput) pinInput.value = ``;
+    const clearBtn = document.getElementById(`hr-clear-btn`);
+    if (clearBtn) {
+      clearBtn.dataset.armed = `false`;
+      clearBtn.innerHTML = `<i data-lucide="trash-2" width="18" height="18" aria-hidden="true"></i><span>Xóa danh sách</span>`;
+    }
+    showView(`cover`);
+    renderIcons();
+  }
+
+  function renderAdminDashboard() {
+    if (!adminAuthenticated) return;
+
+    const list = appState.completions || [];
+    const totalEl = document.getElementById(`hr-total-count`);
+    const avgEl = document.getElementById(`hr-avg-score`);
+    const container = document.getElementById(`hr-table-container`);
+
+    if (totalEl) totalEl.textContent = String(list.length);
+
+    if (avgEl) {
+      if (list.length === 0) {
+        avgEl.textContent = `—`;
+      } else {
+        const sumRatio = list.reduce(function (acc, item) {
+          const totalQ = item.total || QUIZ_QUESTIONS.length;
+          return acc + (item.score / totalQ);
+        }, 0);
+        const avgPct = Math.round((sumRatio / list.length) * 100);
+        avgEl.textContent = `${avgPct}%`;
+      }
+    }
+
+    if (!container) return;
+
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div class="status-card" data-status="info">
+          <div style="font-weight:700; color:var(--primary-dark);">Chưa có học viên hoàn thành</div>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+            Khi công nhân viên đọc xong Ebook, làm bài kiểm tra và xác nhận Họ tên + Mã số nhân viên, danh sách sẽ tự động hiển thị tại đây.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    let rowsHtml = ``;
+    list.forEach(function (item, idx) {
+      const safeName = escapeHtml(item.fullName);
+      const safeCode = escapeHtml(item.empCode);
+      const safeTime = escapeHtml(item.completedAt);
+      const totalQ = item.total || QUIZ_QUESTIONS.length;
+      rowsHtml += `
+        <tr>
+          <td>${idx + 1}</td>
+          <td style="font-weight:700;">${safeName}</td>
+          <td><span class="mono-code">${safeCode}</span></td>
+          <td style="font-weight:700; color:var(--secondary);">${item.score} / ${totalQ}</td>
+          <td style="color:var(--on-surface-variant);">${safeTime}</td>
+        </tr>
+      `;
+    });
+
+    container.innerHTML = `
+      <div class="table-scroll">
+        <table class="hr-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Họ và tên</th>
+              <th>Mã nhân viên</th>
+              <th>Điểm</th>
+              <th>Thời gian</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, `&amp;`)
+      .replace(/</g, `&lt;`)
+      .replace(/>/g, `&gt;`)
+      .replace(/"/g, `&quot;`)
+      .replace(/'/g, `&#39;`);
+  }
+
+  function csvCell(val) {
+    const s = String(val === undefined || val === null ? `` : val);
+    return `"${s.replace(/"/g, `""`)}"`;
+  }
+
+  function exportHrCsv() {
+    if (!adminAuthenticated) return;
+    const list = appState.completions || [];
+    const fb = document.getElementById(`hr-feedback-msg`);
+    const er = document.getElementById(`hr-error-msg`);
+    if (fb) fb.classList.remove(`visible`);
+    if (er) er.classList.remove(`visible`);
+
+    if (list.length === 0) {
+      if (er) {
+        er.textContent = `Chưa có dữ liệu học viên để xuất file Excel / CSV.`;
+        er.classList.add(`visible`);
+      }
+      return;
+    }
+
+    const headers = [`STT`, `Họ và tên`, `Mã số nhân viên`, `Điểm số`, `Tổng câu hỏi`, `Thời gian hoàn thành`];
+    const lines = [headers.map(csvCell).join(`,`)];
+
+    list.forEach(function (item, idx) {
+      const totalQ = item.total || QUIZ_QUESTIONS.length;
+      const row = [
+        idx + 1,
+        item.fullName,
+        item.empCode,
+        item.score,
+        totalQ,
+        item.completedAt
+      ];
+      lines.push(row.map(csvCell).join(`,`));
+    });
+
+    const csvContent = `\uFEFF` + lines.join(`\r\n`);
+    const fileName = `MayAnLoi_HoanThanh_HoiNhap_2026.csv`;
+
+    if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+      window.notebookAppApi.triggerFileDownload({
+        content: csvContent,
+        contentType: `text/csv`,
+        encoding: `UTF-8`,
+        filename: fileName
+      });
+    } else {
+      const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    if (fb) {
+      fb.textContent = `Đã tải về file ${fileName} (${list.length} học viên). Mở bằng Excel để xem bảng tiếng Việt chuẩn.`;
+      fb.classList.add(`visible`);
+    }
+  }
+
+  async function clearHrRecords(btn) {
+    if (!adminAuthenticated || !btn) return;
+    const fb = document.getElementById(`hr-feedback-msg`);
+    const er = document.getElementById(`hr-error-msg`);
+    if (fb) fb.classList.remove(`visible`);
+    if (er) er.classList.remove(`visible`);
+
+    if (btn.dataset.armed !== `true`) {
+      btn.dataset.armed = `true`;
+      btn.classList.remove(`btn-secondary`);
+      btn.classList.add(`btn-danger`);
+      btn.innerHTML = `<i data-lucide="alert-triangle" width="18" height="18" aria-hidden="true"></i><span>Nhấn lần nữa để xóa</span>`;
+      renderIcons();
+      return;
+    }
+
+    btn.dataset.armed = `false`;
+    btn.classList.remove(`btn-danger`);
+    btn.classList.add(`btn-secondary`);
+    btn.innerHTML = `<i data-lucide="trash-2" width="18" height="18" aria-hidden="true"></i><span>Xóa danh sách</span>`;
+
+    appState.completions = [];
+    await saveAppState();
+    renderAdminDashboard();
+    renderIcons();
+
+    if (fb) {
+      fb.textContent = `Đã xóa toàn bộ danh sách học viên.`;
+      fb.classList.add(`visible`);
+    }
+  }
+
+  // Boot app
+  initApp();
+</script>
+</body>
+</html>
