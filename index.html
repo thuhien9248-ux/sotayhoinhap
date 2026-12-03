@@ -2370,60 +2370,6 @@
     const total = QUIZ_QUESTIONS.length;
     const now = new Date();
     const timestamp = formatVietnamTimestamp(now);
-// ==================== HÀM GỬI DỮ LIỆU SANG GOOGLE SHEET ====================
-function sendToGoogleSheet(record) {
-  // Đường link Webhook Google Apps Script của bạn đã được gắn cố định
-  const hardcodedUrl = "https://script.google.com/macros/s/AKfycbxRWkAtQWnrPLgi5XGbHvD_Ihv1-F5Nz0MUlu1drIPS5k3bAixVFwwnJ6bHaDcU3PpU/exec";
-  
-  const webhookUrl = hardcodedUrl || localStorage.getItem('hr_webhook_url') || '';
-  if (!webhookUrl || webhookUrl.indexOf('script.google.com') === -1) {
-    return;
-  }
-
-  // Đóng gói dữ liệu gửi đi
-  const payload = encodeURIComponent(JSON.stringify(record));
-  const requestUrl = webhookUrl + (webhookUrl.indexOf('?') === -1 ? '?' : '&') + "payload=" + payload;
-
-  // Gửi ngầm qua kỹ thuật Image Ping (tránh hoàn toàn lỗi chặn CORS giữa các tên miền)
-  const imgPing = new Image();
-  imgPing.onload = function() { console.log("Gửi Google Sheet thành công!"); };
-  imgPing.onerror = function() { console.log("Đã phát lệnh gửi sang Google Sheet."); };
-  imgPing.src = requestUrl;
-}
-    const record = {
-      id: `${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-      fullName: fullName,
-      empCode: empCode,
-      score: score,
-      total: total,
-      completedAt: timestamp
-    };
-
-    appState.completions.push(record);
-    await saveAppState();
-    syncToGoogleSheet(record);
-sendToGoogleSheet(record);
-    
-    const record = {
-      id: `${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-      fullName: fullName,
-      empCode: empCode,
-      score: score,
-      total: total,
-      completedAt: timestamp
-    };
-
-    appState.completions.push(record);
-    await saveAppState();
-
-    // Tam dung gui Google Sheets de kiem thu.
-    // sendToGoogleSheet(record);
-
-  appState.completions.push(record);
-  await saveAppState();
-
-  // 🔥 TỰ ĐỘNG GỬI DỮ LIỆU VỀ GOOGLE SHEET KHI BẤM XÁC NHẬN
-  sendToGoogleSheet(record);
     const doneName = document.getElementById(`done-name`);
     const doneCode = document.getElementById(`done-empcode`);
     const doneScore = document.getElementById(`done-score`);
