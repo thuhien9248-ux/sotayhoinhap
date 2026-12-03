@@ -2337,14 +2337,27 @@
         const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyAHquajFi-zwphOC05ASxXwPqkG6nik-DVoZfX8I11YmovWrRvGm1zyw0aMjTvOaU6/exec';
   const SHEET_ID = '1E3S4Wmqpc2TbsL48oj8SaOWEgi2y_YRDaQjwPyfj8Yw';
 
-  function syncToGoogleSheet(record) {
-    fetch(SHEET_WEBHOOK_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(record)
-    }).catch(function () {});
+  
+async function syncToGoogleSheet(record) {
+
+  const response = await fetch(SHEET_WEBHOOK_URL, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: {
+      'Content-Type': 'text/plain;charset=UTF-8'
+    },
+    body: JSON.stringify(record)
+  });
+
+  const result = (await response.text()).trim();
+
+  if (!response.ok || result !== 'OK') {
+    throw new Error('Google Sheets chưa xác nhận lưu dữ liệu');
   }
+
+  return true;
+}
+
   async function submitLearnerConfirmation() {
     const nameInput = document.getElementById(`input-fullname`);
     const codeInput = document.getElementById(`input-empcode`);
@@ -2619,7 +2632,11 @@
       fb.textContent = `Đang tải file Excel từ Google Sheet gốc...`;
       fb.classList.add(`visible`);
     }
-  }
+ }
+
+  // Boot app - Khoi phuc du lieu da luu
+  initApp();
+
 </script>
 </body>
 </html>
