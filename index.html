@@ -2331,16 +2331,9 @@
     }
   }
     function syncToGoogleSheet(record) {
-        const url = localStorage.getItem('hr_google_sheet_webhook') || 'DÁN_LINK_/exec_VÀO_ĐÂY';
+        const url = localStorage.getItem('hr_google_sheet_webhook') || 'AKfycbwV08oX-erShs9puKCdcK_wY51WB_ZRO0rR-um6FSDZdBN8FFz3QMCY4v1humoW8_rF';
     if (!url) return;
-    const isMobile = /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
-    const body = JSON.stringify({
-      thoiGian: record.completedAt,
-      hoTen: record.fullName,
-      maNV: record.empCode,
-      thietBi: isMobile ? 'Điện thoại' : 'Máy tính',
-      diem: record.score + ' / ' + record.total
-    });
+        const body = JSON.stringify(record);
     fetch(url, {
       method: 'POST',
       mode: 'no-cors',
