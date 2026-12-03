@@ -2382,9 +2382,9 @@
     appState.completions.push(record);
     await saveAppState();
 
-    // Tam dung ket noi Google Sheets de kiem thu
-    // syncToGoogleSheet(record);
-    // sendToGoogleSheet(record);
+    
+    syncToGoogleSheet(record);
+    sendToGoogleSheet(record);
     const doneName = document.getElementById(`done-name`);
     const doneCode = document.getElementById(`done-empcode`);
     const doneScore = document.getElementById(`done-score`);
