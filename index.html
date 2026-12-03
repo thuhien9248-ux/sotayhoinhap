@@ -2392,7 +2392,21 @@ async function syncToGoogleSheet(record) {
     };
     appState.completions.push(record);
     await saveAppState();
-        syncToGoogleSheet(record);
+        
+    try {
+      await syncToGoogleSheet(record);
+      console.log("GOOGLE SHEET: LUU THANH CONG");
+    } catch (error) {
+      console.error("GOOGLE SHEET ERROR:", error);
+
+      alert(
+        "Chưa xác nhận lưu Google Sheets: "
+        + error.message
+      );
+
+      return;
+    }
+
         const doneName = document.getElementById(`done-name`);
     const doneCode = document.getElementById(`done-empcode`);
     const doneScore = document.getElementById(`done-score`);
