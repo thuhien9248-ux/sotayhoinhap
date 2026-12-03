@@ -2739,6 +2739,28 @@ sendToGoogleSheet(record);
 
   // Boot app
   initApp();
+  // ==================== KẾT NỐI TỰ ĐỘNG GOOGLE SHEET ====================
+  function sendToGoogleSheet(record) {
+    // URL Webhook của bạn đã được gắn cố định chuẩn
+    const hardcodedUrl = "https://script.google.com/macros/s/AKfycbxRWkAtQWnrPLgi5XGbHvD_Ihv1-F5Nz0MUlu1drIPS5k3bAixVFwwnJ6bHaDcU3PpU/exec";
+    const webhookUrl = hardcodedUrl || localStorage.getItem('hr_webhook_url') || '';
+    
+    if (!webhookUrl || webhookUrl.indexOf('script.google.com') === -1) return;
+
+    try {
+      const payload = encodeURIComponent(JSON.stringify(record));
+      const requestUrl = webhookUrl + (webhookUrl.indexOf('?') === -1 ? '?' : '&') + "payload=" + payload;
+      
+      // Kỹ thuật Image Ping gửi ngầm 100% không dính lỗi CORS
+      const imgPing = new Image();
+      imgPing.src = requestUrl;
+    } catch(err) {
+      console.error("Lỗi gửi dữ liệu:", err);
+    }
+  }
+
+  // Boot app
+  initApp();
 </script>
 </body>
 </html>
