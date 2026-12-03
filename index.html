@@ -2619,20 +2619,74 @@ async function syncToGoogleSheet(record) {
     return `"${s.replace(/"/g, `""`)}"`;
   }
 
-  function exportHrCsv() {
-    if (!adminAuthenticated) return;
-    const fb = document.getElementById(`hr-feedback-msg`);
-    const er = document.getElementById(`hr-error-msg`);
-    if (fb) fb.classList.remove(`visible`);
-    if (er) er.classList.remove(`visible`);
+  
+function exportHrCsv() {
 
-    window.open(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx`, `_blank`);
+  if (!adminAuthenticated) return;
 
-    if (fb) {
-      fb.textContent = `Đang tải file Excel từ Google Sheet gốc...`;
-      fb.classList.add(`visible`);
+  const list = appState.completions || [];
+
+  if (list.length === 0) {
+    alert("Chưa có dữ liệu học viên để tải.");
+    return;
+  }
+
+  function csvValue(value) {
+
+    let text = String(value ?? "");
+
+    if (/^[=+\-@\t\r\n]/.test(text)) {
+      text = "'" + text;
     }
- }
+
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+
+  const headers = [
+    "STT",
+    "Họ và tên",
+    "Mã nhân viên",
+    "Điểm số",
+    "Tổng câu hỏi",
+    "Thời gian hoàn thành",
+    "Record ID"
+  ];
+
+  const rows = list.map((item, index) => [
+    index + 1,
+    item.fullName,
+    item.empCode,
+    item.score,
+    item.total || 6,
+    item.completedAt,
+    item.id
+  ]);
+
+  const csvContent = "\uFEFF" +
+    [headers, ...rows]
+      .map(row => row.map(csvValue).join(","))
+      .join("\r\n");
+
+  const blob = new Blob(
+    [csvContent],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "MayAnLoi_Training_Records.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+}
+
 
   // Boot app - Khoi phuc du lieu da luu
   initApp();
