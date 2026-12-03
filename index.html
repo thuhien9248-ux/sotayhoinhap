@@ -2334,15 +2334,17 @@
       fb.classList.add('visible');
     }
   }
-    function syncToGoogleSheet(record) {
-        const url = localStorage.getItem('hr_google_sheet_webhook') || 'AKfycbwV08oX-erShs9puKCdcK_wY51WB_ZRO0rR-um6FSDZdBN8FFz3QMCY4v1humoW8_rF';
-    if (!url) return;
-        const body = JSON.stringify(record);
-    fetch(url, {
+      // Link /exec của Apps Script (lấy trong Triển khai → Quản lý triển khai)
+  const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwV08oX-erShs9puKCdcK_wY51WB_ZRO0rR-um6FSDZdBN8FFz3QMCY4v1humoW8_rF/exec';
+  // ID của Google Sheet gốc (đoạn nằm giữa /d/ và /edit trong link sheet)
+  const SHEET_ID = 'AKfycbwV08oX-erShs9puKCdcK_wY51WB_ZRO0rR-um6FSDZdBN8FFz3QMCY4v1humoW8_rF';
+
+  function syncToGoogleSheet(record) {
+    fetch(SHEET_WEBHOOK_URL, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: body
+      body: JSON.stringify(record)
     }).catch(function () {});
   }
   async function submitLearnerConfirmation() {
@@ -2606,66 +2608,20 @@
     return `"${s.replace(/"/g, `""`)}"`;
   }
 
-  function exportHrCsv() {
+    function exportHrCsv() {
     if (!adminAuthenticated) return;
-    const list = appState.completions || [];
     const fb = document.getElementById(`hr-feedback-msg`);
     const er = document.getElementById(`hr-error-msg`);
     if (fb) fb.classList.remove(`visible`);
     if (er) er.classList.remove(`visible`);
 
-    if (list.length === 0) {
-      if (er) {
-        er.textContent = `Chưa có dữ liệu học viên để xuất file Excel / CSV.`;
-        er.classList.add(`visible`);
-      }
-      return;
-    }
-
-    const headers = [`STT`, `Họ và tên`, `Mã số nhân viên`, `Điểm số`, `Tổng câu hỏi`, `Thời gian hoàn thành`];
-    const lines = [headers.map(csvCell).join(`,`)];
-
-    list.forEach(function (item, idx) {
-      const totalQ = item.total || QUIZ_QUESTIONS.length;
-      const row = [
-        idx + 1,
-        item.fullName,
-        item.empCode,
-        item.score,
-        totalQ,
-        item.completedAt
-      ];
-      lines.push(row.map(csvCell).join(`,`));
-    });
-
-    const csvContent = `\uFEFF` + lines.join(`\r\n`);
-    const fileName = `MayAnLoi_HoanThanh_HoiNhap_2026.csv`;
-
-    if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
-      window.notebookAppApi.triggerFileDownload({
-        content: csvContent,
-        contentType: `text/csv`,
-        encoding: `UTF-8`,
-        filename: fileName
-      });
-    } else {
-      const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement(`a`);
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
+    window.open(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx`, `_blank`);
 
     if (fb) {
-      fb.textContent = `Đã tải về file ${fileName} (${list.length} học viên). Mở bằng Excel để xem bảng tiếng Việt chuẩn.`;
+      fb.textContent = `Đang tải file Excel từ Google Sheet gốc...`;
       fb.classList.add(`visible`);
     }
   }
-
   async function clearHrRecords(btn) {
     if (!adminAuthenticated || !btn) return;
     const fb = document.getElementById(`hr-feedback-msg`);
