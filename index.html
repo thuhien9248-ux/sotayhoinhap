@@ -2000,7 +2000,10 @@
     } catch (err) {
       // Safe fallback to empty state if shim unavailable
     }
-
+    try {
+      const localList = JSON.parse(localStorage.getItem('hr_completions') || '[]');
+      if (Array.isArray(localList) && localList.length) appState.completions = localList;
+    } catch (err) {}
     renderIcons();
     showView(`cover`);
 
@@ -2009,14 +2012,15 @@
     }
   }
 
-  async function saveAppState() {
+    async function saveAppState() {
+    try {
+      localStorage.setItem('hr_completions', JSON.stringify(appState.completions));
+    } catch (err) {}
     try {
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
         await window.notebookAppApi.setAppState({ completions: appState.completions });
       }
-    } catch (err) {
-      // Ignore persistence errors silently in preview
-    }
+    } catch (err) {}
   }
 
   function renderIcons() {
