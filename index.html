@@ -2613,8 +2613,7 @@
     if (fb) fb.classList.remove(`visible`);
     if (er) er.classList.remove(`visible`);
 
-    // Link này được tạo tự động từ SHEET_ID, bạn không cần dán link nào khác
-   window.open(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx`, `_blank`);
+    window.open(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx`, `_blank`);
 
     if (fb) {
       fb.textContent = `Đang tải file Excel từ Google Sheet gốc...`;
