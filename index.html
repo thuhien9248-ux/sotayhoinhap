@@ -2331,7 +2331,7 @@
     }
   }
     function syncToGoogleSheet(record) {
-    const url = localStorage.getItem('hr_google_sheet_webhook');
+        const url = localStorage.getItem('hr_google_sheet_webhook') || 'DÁN_LINK_/exec_VÀO_ĐÂY';
     if (!url) return;
     const isMobile = /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
     const body = JSON.stringify({
