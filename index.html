@@ -2250,7 +2250,7 @@
     }
     showView(`confirm`);
   }
-        const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyldbGeTVSOtfjBBLEVij33mZzhqXUotbfI-BT6T1YY5NHrgNeGudxXcoJD_NsBj1qa/exec?view=admin";
+        const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw2CTNcBjX2uj_R-InE1TxVc9pDkZJkw4_6cyGXUOuZV48TZddDK65j4xaXEZGzbEom/exec";
 
   async function syncToGoogleSheet(record) {
     const controller = new AbortController();
@@ -2334,7 +2334,7 @@
     const fullName = nameInput.value.trim();
     const empCode = codeInput.value.trim().toUpperCase();
     if (!fullName || fullName.length > 150 || !/^TDV\d{7}$/.test(empCode)) {
-      errEl.textContent = 'Vui lòng nhập họ tên và mã nhân viên TDV gồm 7 chữ số.';
+      errEl.textContent = 'Vui lòng nhập họ tên và mã nhân viên TDV gồm 10 chữ số.';
       errEl.classList.add('visible'); return;
     }
     errEl.classList.remove('visible');
@@ -2453,10 +2453,6 @@
     const s = String(val === undefined || val === null ? `` : val);
     return `"${s.replace(/"/g, `""`)}"`;
   }
-
-  
-
-
 
   // Boot app - Khoi phuc du lieu da luu
   initApp();
