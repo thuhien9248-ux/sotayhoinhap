@@ -2337,8 +2337,7 @@
         const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyAHquajFi-zwphOC05ASxXwPqkG6nik-DVoZfX8I11YmovWrRvGm1zyw0aMjTvOaU6/exec';
   const SHEET_ID = '1E3S4Wmqpc2TbsL48oj8SaOWEgi2y_YRDaQjwPyfj8Yw';
 
-  
-async function syncToGoogleSheet(record) {
+ async function syncToGoogleSheet(record) {
 
   const response = await fetch(SHEET_WEBHOOK_URL, {
     method: 'POST',
@@ -2351,8 +2350,15 @@ async function syncToGoogleSheet(record) {
 
   const result = (await response.text()).trim();
 
+  console.log("HTTP Status:", response.status);
+  console.log("Google Response:", result);
+
   if (!response.ok || result !== 'OK') {
-    throw new Error('Google Sheets chưa xác nhận lưu dữ liệu');
+    throw new Error(
+      "HTTP " + response.status +
+      " | Google Response: " +
+      result.substring(0, 300)
+    );
   }
 
   return true;
